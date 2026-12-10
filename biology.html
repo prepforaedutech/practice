@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Biology quiz</h1>
-  <p class="sub">25 harder questions on cells, genetics, ecology and human systems</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on cells, genetics, ecology and human systems</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["Which sequence correctly shows the path of a reflex arc?",["Receptor → sensory neurone → relay neurone → motor neurone → effector","Receptor → motor neurone → relay neurone → sensory neurone → effector","Effector → sensory neurone → relay neurone → motor neurone → receptor","Receptor → relay neurone → effector → motor neurone → sensory neurone"],0,"The impulse goes from the receptor along the sensory neurone to the spinal cord, then out along the motor neurone to the effector."],
 ["Bile helps digestion mainly by",["digesting proteins","emulsifying fats","digesting starch","storing glycogen"],1,"Bile salts break fat into small droplets, giving lipase a larger surface area to act on."],
 ["Ovulation is triggered by a surge in the level of",["progesterone","FSH","oestrogen","LH"],3,"A sharp rise in luteinising hormone (LH) causes the mature follicle to release the egg."]
+,
+["The basic unit of structure and function in living things is the", ["tissue", "organ", "cell", "nucleus"], 2, "All living things are made up of one or more cells."],
+["The process by which green plants make food using light energy is", ["photosynthesis", "respiration", "transpiration", "digestion"], 0, "Plants combine carbon dioxide and water, using light, to make glucose."],
+["Which pigment traps light energy for photosynthesis?", ["Haemoglobin", "Melanin", "Carotene only", "Chlorophyll"], 3, "Chlorophyll absorbs light, mainly red and blue."],
+["Which gas is released during photosynthesis?", ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"], 1, "Oxygen is a by-product of splitting water."],
+["Most water vapour is lost from a plant through the", ["roots", "xylem vessels", "flowers", "stomata"], 3, "Stomata are tiny pores, mostly on the underside of leaves."],
+["Which tissue carries water and mineral salts up a plant?", ["Phloem", "Cambium", "Xylem", "Epidermis"], 2, "Xylem vessels carry water from the roots to the leaves."],
+["The cells that control the opening and closing of stomata are the", ["root hair cells", "guard cells", "palisade cells", "companion cells"], 1, "Guard cells change shape as they take in or lose water."],
+["Which of these is a monocotyledonous plant?", ["Maize", "Groundnut", "Cowpea", "Mango"], 0, "Maize has one seed leaf and parallel-veined leaves."],
+["The part of a flower that develops into the fruit is the", ["anther", "petal", "ovary", "stigma"], 2, "After fertilisation, the ovary ripens into the fruit and the ovules become seeds."],
+["Pollination is the transfer of pollen from the", ["anther to the stigma", "stigma to the ovary", "ovary to the anther", "petal to the sepal"], 0, "Pollen made in the anther must land on a compatible stigma."],
+["Which blood vessel carries oxygenated blood from the lungs to the heart?", ["Pulmonary artery", "Vena cava", "Aorta", "Pulmonary vein"], 3, "The pulmonary vein is the only vein that carries oxygen-rich blood."],
+["Which part of the brain controls heartbeat and breathing?", ["Cerebrum", "Medulla oblongata", "Cerebellum", "Hypothalamus"], 1, "The medulla controls involuntary actions in the body."],
+["Which hormone is produced by the thyroid gland?", ["Insulin", "Adrenaline", "Oestrogen", "Thyroxine"], 3, "Thyroxine controls the metabolic rate."],
+["A tough tissue that connects muscle to bone is a", ["ligament", "cartilage", "tendon", "nerve"], 2, "Ligaments join bone to bone, while tendons join muscle to bone."],
+["A deficiency of which vitamin causes rickets?", ["Vitamin A", "Vitamin D", "Vitamin C", "Vitamin K"], 1, "Vitamin D helps the body absorb calcium for strong bones."],
+["Malaria is caused by a protozoan called Plasmodium and spread by the", ["female Anopheles mosquito", "housefly", "tsetse fly", "male Culex mosquito"], 0, "The female Anopheles mosquito transmits the parasite when it feeds on blood."],
+["Cholera is caused by a", ["virus", "fungus", "bacterium", "protozoan"], 2, "The bacterium Vibrio cholerae is spread by contaminated water."],
+["HIV attacks the", ["white blood cells of the immune system", "red blood cells", "platelets", "liver cells"], 0, "It destroys T-helper cells and weakens the body’s defence."],
+["The vector of sleeping sickness is the", ["housefly", "Anopheles mosquito", "louse", "tsetse fly"], 3, "The tsetse fly carries the trypanosome parasite."],
+["Which nutrient is mainly needed for growth and repair of body tissues?", ["Carbohydrates", "Proteins", "Water", "Vitamin C"], 1, "Proteins are made of amino acids, the building blocks of new tissue."],
+["Which enzyme digests protein in the stomach?", ["Amylase", "Lipase", "Maltase", "Pepsin"], 3, "Pepsin works best in the acidic conditions of the stomach."],
+["The end product of carbohydrate digestion is", ["amino acids", "fatty acids", "glucose", "glycerol"], 2, "Starch is broken down to maltose and then to glucose."],
+["All the organisms of one species living in an area make up a", ["community", "population", "ecosystem", "habitat"], 1, "A community is made up of several populations of different species."],
+["A gradual change in the characteristics of a species over many generations is", ["evolution", "metamorphosis", "fermentation", "germination"], 0, "Evolution happens through natural selection acting on inherited variation."],
+["The theory of evolution by natural selection was proposed by", ["Gregor Mendel", "Louis Pasteur", "Charles Darwin", "Robert Hooke"], 2, "Darwin published On the Origin of Species in 1859."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

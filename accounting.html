@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Accounting quiz</h1>
-  <p class="sub">25 harder questions on bookkeeping, final accounts, ratios, partnerships and company accounts</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on bookkeeping, final accounts, ratios, partnerships and company accounts</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["From the statement of affairs, opening capital was ₦60,000 and closing capital ₦90,000. Drawings were ₦10,000 and no new capital was introduced. What is the profit for the year?",["₦20,000","₦30,000","₦50,000","₦40,000"],3,"Profit = closing capital − opening capital + drawings = 90,000 − 60,000 + 10,000 = ₦40,000."],
 ["A motor van is bought on credit from Auto Ltd. In the journal,",["Auto Ltd is debited and motor van is credited","motor van is debited and Auto Ltd is credited","purchases is debited and Auto Ltd is credited","motor van is debited and cash is credited"],1,"The van is an asset gained (debit) and Auto Ltd becomes a creditor (credit)."],
 ["Which of these is revenue expenditure?",["Repairs to a delivery van","Purchase of a delivery van","Legal fees for buying land","Cost of a building extension"],0,"Repairs maintain an asset’s earning capacity and are charged to the income statement."]
+,
+["A bank statement shows a balance of 5,000. Unpresented cheques total 800 and uncredited deposits total 300. What is the correct cash book balance?", ["6,100", "5,500", "4,500", "4,200"], 2, "5,000 − 800 + 300 = 4,500."],
+["Goods returned by a customer are first recorded in the", ["sales returns journal", "purchases journal", "cash book", "petty cash book"], 0, "Returns inwards are recorded in the sales returns journal."],
+["The balance on a petty cash book at the end of the period shows", ["cash at bank", "total expenses", "the imprest amount issued", "cash in hand"], 3, "It is the amount of petty cash still available."],
+["Closing stock appears in the final accounts", ["only in the profit and loss account", "as a deduction in the trading account and as a current asset", "as a liability", "as a fixed asset"], 1, "It reduces the cost of goods sold and is also a current asset on the balance sheet."],
+["Which of these is a current liability?", ["Debtors", "Motor van", "Capital", "Trade creditors"], 3, "Creditors are amounts the business must pay within a year."],
+["Carriage inwards is treated as", ["an administrative expense", "a selling expense", "part of the cost of purchases", "capital expenditure"], 2, "It is the cost of bringing goods into the business, so it is added to purchases."],
+["Net profit is calculated as", ["sales minus purchases", "gross profit plus other income, less expenses", "gross profit minus drawings", "capital minus drawings"], 1, "Expenses are deducted from gross profit and other income."],
+["A debit balance on a customer’s account means", ["the customer owes the business", "the business owes the customer", "the customer has paid in advance", "the account is closed"], 0, "A debtor’s account normally has a debit balance."],
+["Discount allowed is", ["income to the business", "a liability", "an expense to the business", "an asset"], 2, "It is a reduction given to customers who pay promptly."],
+["Depreciation is provided to", ["spread the cost of an asset over its useful life", "increase profit", "show the market value of the asset", "reduce the cash balance"], 0, "It matches the cost of the asset with the periods that benefit from it."],
+["The concept that treats a business as separate from its owner is the", ["going concern concept", "money measurement concept", "dual aspect concept", "business entity concept"], 3, "The owner’s private affairs are kept separate from those of the business."],
+["The concept that assumes a business will continue in operation for the foreseeable future is the", ["prudence concept", "going concern concept", "materiality concept", "realisation concept"], 1, "Assets are valued on the basis that the business will not close down."],
+["The cash book is both a book of original entry and a", ["trial balance", "balance sheet", "journal proper", "ledger account"], 3, "It records cash transactions and also serves as the cash and bank accounts."],
+["A credit sale of goods is first recorded in the", ["cash book", "purchases journal", "sales journal", "petty cash book"], 2, "The sales journal records credit sales before they are posted to the ledger."],
+["Which of these increases the owner’s capital?", ["Drawings", "Profit for the year", "Payment to creditors", "Purchase of stock on credit"], 1, "Profits belong to the owner and are added to capital."],
+["Opening stock is 4,000, purchases 20,000 and closing stock 5,000. What is the cost of goods sold?", ["19,000", "21,000", "24,000", "29,000"], 0, "4,000 + 20,000 − 5,000 = 19,000."],
+["A gross profit of 30,000 on sales of 120,000 gives a gross profit margin of", ["40%", "30%", "25%", "75%"], 2, "30,000 ÷ 120,000 × 100 = 25%."],
+["A mark-up of 20% on cost gives a margin on sales of about", ["16.67%", "20%", "25%", "12%"], 0, "If cost is 100, sales are 120 and profit is 20, so 20 ÷ 120 = 16.67%."],
+["Working capital is", ["fixed assets minus current liabilities", "capital minus drawings", "current assets plus current liabilities", "current assets minus current liabilities"], 3, "It measures the funds available for day-to-day operations."],
+["The rate of stock turnover is found by dividing", ["sales by debtors", "cost of goods sold by average stock", "purchases by creditors", "gross profit by sales"], 1, "It shows how many times stock is sold and replaced in a period."],
+["A debt previously written off as bad is later recovered. The credit entry is made in the", ["sales account", "capital account", "drawings account", "bad debts recovered account"], 3, "The recovery is treated as income, so it is credited to the bad debts recovered account."],
+["Authorised share capital is", ["shares actually issued to the public", "shares paid for in full", "the maximum share capital a company may issue", "the reserves of the company"], 2, "It is stated in the memorandum of association."],
+["An interim dividend is paid", ["after the annual general meeting only", "during the year, before the final profit is known", "to debenture holders", "to employees"], 1, "It is a part payment of the expected annual dividend."],
+["Where there is no partnership agreement, profits are shared", ["equally", "in proportion to capital", "in proportion to the time spent", "according to experience"], 0, "The default rule is that partners share profits and losses equally."],
+["Which of these is NOT a feature of a limited liability company?", ["Separate legal personality", "Perpetual succession", "Unlimited liability of members", "Ownership by shareholders"], 2, "Members’ liability is limited to the amount unpaid on their shares."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

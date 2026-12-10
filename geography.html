@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Geography quiz</h1>
-  <p class="sub">25 harder questions on map work, physical geography, climate, population and Nigerian economic geography</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on map work, physical geography, climate, population and Nigerian economic geography</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["A bearing of 225° points in which direction?",["South-east","South-west","North-west","North-east"],1,"180° is south and 270° is west, so 225° lies halfway between them, at south-west."],
 ["Desertification in northern Nigeria is mainly caused by",["heavy rainfall","flooding","overgrazing and deforestation","earthquakes"],2,"Removing vegetation exposes the soil to wind and erosion, so the desert spreads."],
 ["Laterite soil is",["black and rich in humus","grey and waterlogged","white and chalky","red and leached, rich in iron and aluminium oxides"],3,"Heavy tropical rain washes out minerals, and the remaining iron and aluminium oxides give the soil its red colour."]
+,
+["The imaginary line at 0° latitude is the", ["Tropic of Cancer", "Prime Meridian", "Equator", "Arctic Circle"], 2, "The Equator divides the Earth into the northern and southern hemispheres."],
+["The Prime Meridian passes through", ["Greenwich", "Paris", "Lagos", "New York"], 0, "The Greenwich Meridian is at 0° longitude."],
+["The longest river in Africa is the", ["Niger", "Congo", "Zambezi", "Nile"], 3, "The Nile is about 6,650 km long."],
+["The highest mountain in Africa is", ["Mount Kenya", "Mount Kilimanjaro", "Mount Cameroon", "Mount Atlas"], 1, "Kilimanjaro, in Tanzania, is about 5,895 m high."],
+["The highest mountain in Nigeria is", ["Mount Patti", "Zuma Rock", "Olumo Rock", "Chappal Waddi"], 3, "It is on the Mambilla Plateau in Taraba State."],
+["The longest river in Nigeria is the", ["River Benue", "River Kaduna", "River Niger", "Cross River"], 2, "The Niger flows through Nigeria and into the Gulf of Guinea."],
+["The Niger and Benue rivers meet at", ["Jebba", "Lokoja", "Makurdi", "Onitsha"], 1, "The confluence is at Lokoja in Kogi State."],
+["Which of these is a cold ocean current?", ["Benguela current", "Guinea current", "Agulhas current", "Gulf Stream"], 0, "The Benguela current flows north along the south-west coast of Africa."],
+["Which type of rainfall is common in the equatorial region?", ["Relief rainfall", "Frontal rainfall", "Convectional rainfall", "Cyclonic rainfall"], 2, "Strong heating makes moist air rise, cool and fall as rain, usually in the afternoon."],
+["Relief rainfall occurs when", ["moist air is forced to rise over mountains", "warm air meets cold air", "hot air rises from heated land", "air sinks over land"], 0, "The air cools as it rises, so water vapour condenses."],
+["The leeward side of a mountain is usually", ["wet", "flooded", "snow-covered all year", "dry"], 3, "The air has lost its moisture on the windward side, creating a rain shadow."],
+["The climate of the Sahel is", ["equatorial", "hot and dry (semi-arid)", "temperate maritime", "Mediterranean"], 1, "The Sahel has a short rainy season and a long dry season."],
+["Which of these is a primary industry?", ["Banking", "Teaching", "Printing", "Mining"], 3, "Primary industries extract raw materials from the earth."],
+["The main cash crop of northern Nigeria is", ["cocoa", "oil palm", "groundnut", "rubber"], 2, "Groundnuts grow well in the savanna."],
+["Oil palm in Nigeria is grown mainly in the", ["Sahel savanna", "southern forest belt", "Jos Plateau", "Lake Chad basin"], 1, "It needs high temperatures and heavy rainfall."],
+["Which of these is a non-renewable resource?", ["Petroleum", "Solar energy", "Wind", "Timber"], 0, "Petroleum took millions of years to form and cannot be replaced quickly."],
+["The wearing away of rocks by the load carried by a river is", ["hydraulic action", "solution", "abrasion", "deposition"], 2, "Rock fragments grind against the river bed and banks."],
+["A waterfall forms where a river", ["flows over a band of hard rock lying above softer rock", "meets the sea", "starts from a glacier", "joins another river"], 0, "The softer rock erodes faster and leaves an overhang."],
+["The Great Rift Valley is found mainly in", ["West Africa", "North Africa", "Southern Africa", "East Africa"], 3, "It stretches through Kenya, Tanzania and Ethiopia."],
+["A map that shows relief using lines joining places of equal height is a", ["political map", "contour map", "weather map", "road map"], 1, "Contour lines show elevation and slope."],
+["The place where a river begins is called its", ["mouth", "confluence", "tributary", "source"], 3, "The river’s mouth is where it ends."],
+["The movement of people from villages to cities is", ["emigration", "immigration", "rural–urban migration", "transhumance"], 2, "People move in search of jobs and better services."],
+["Rapid population growth in a developing country can lead to", ["a surplus of food", "pressure on social services", "less need for schools", "lower unemployment"], 1, "Schools, hospitals and housing may not keep up."],
+["Before Abuja, the capital of Nigeria was", ["Lagos", "Kaduna", "Ibadan", "Port Harcourt"], 0, "The capital moved to Abuja in 1991."],
+["Which latitude marks the northern limit of the tropics?", ["Tropic of Capricorn (23.5°S)", "Arctic Circle", "Tropic of Cancer (23.5°N)", "Equator"], 2, "The Sun is directly overhead at the Tropic of Cancer on about 21 June."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

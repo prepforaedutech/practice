@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Use of English quiz</h1>
-  <p class="sub">25 harder questions on grammar, vocabulary, idioms and sentence structure</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on grammar, vocabulary, idioms and sentence structure</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["“Despite his wealth, Mr Bello lives frugally.” This sentence suggests that Mr Bello",["is poor","spends money wastefully","gives to charity","spends money carefully"],3,"“Frugally” means economically and carefully, in contrast to what his wealth might suggest."],
 ["The judge’s verdict was final and ___.",["irrevocable","irrelevant","irresistible","irreverent"],0,"“Irrevocable” means that it cannot be changed or reversed."],
 ["Choose the word opposite in meaning to candid.",["frank","open","honest","evasive"],3,"“Candid” means open and truthful. “Evasive” means avoiding a direct answer."]
+,
+["The committee ___ its report to the chairman yesterday.", ["submit", "has submit", "submitted", "were submitting"], 2, "“Yesterday” signals the simple past tense, so “submitted” is correct."],
+["Choose the word closest in meaning to arduous.", ["difficult", "pleasant", "brief", "careless"], 0, "“Arduous” describes something that needs a lot of effort."],
+["Choose the word opposite in meaning to scarce.", ["rare", "limited", "precious", "plentiful"], 3, "“Scarce” means in short supply, so its opposite is plentiful."],
+["She is the ___ of the two sisters.", ["tallest", "taller", "more tall", "most tall"], 1, "The comparative form is used when only two people or things are compared."],
+["The idiom “to kick the bucket” means", ["to start a fight", "to waste money", "to fail an exam", "to die"], 3, "It is an informal idiom for dying."],
+["He has been working here ___ 2015.", ["for", "from", "since", "in"], 2, "“Since” is used with a point in time, while “for” is used with a period of time."],
+["I look forward to ___ you at the ceremony.", ["see", "seeing", "saw", "have seen"], 1, "In “look forward to”, the word “to” is a preposition, so it is followed by the -ing form."],
+["Which sentence is punctuated correctly?", ["My brother, who lives in Kano, is a doctor.", "My brother who lives in Kano, is a doctor.", "My brother, who lives in Kano is a doctor.", "My brother who, lives in Kano, is a doctor."], 0, "The non-essential clause is set off by a pair of commas."],
+["The word “benign”, as in “a benign tumour”, means", ["cancerous", "painful", "harmless", "fast-growing"], 2, "A benign tumour is not cancerous and not dangerous."],
+["Choose the correct spelling.", ["necessary", "neccessary", "necesary", "necessery"], 0, "The word has one c and two s’s: necessary."],
+["One of the students ___ absent yesterday.", ["were", "are", "have been", "was"], 3, "The subject is “one”, which is singular, so the verb is “was”."],
+["If I ___ rich, I would build a school.", ["am", "were", "would be", "had been"], 1, "The second conditional with an unreal present situation uses “were”."],
+["“All that glitters is not gold” teaches that", ["gold is rare", "shining things are valuable", "one should avoid jewellery", "appearances can be deceptive"], 3, "The proverb warns that things that look attractive may not be valuable."],
+["The boy was ___ to tears by the sad story.", ["removed", "promoted", "moved", "proved"], 2, "“Moved to tears” means very strongly affected emotionally."],
+["The plural of “criterion” is", ["criterions", "criteria", "criterias", "criterion"], 1, "“Criterion” comes from Greek and has the irregular plural “criteria”."],
+["Choose the word closest in meaning to eloquent.", ["articulate", "silent", "clumsy", "rude"], 0, "An eloquent speaker expresses ideas fluently and clearly."],
+["Which is the correct passive form of “The teacher punished the boys”?", ["The boys are punished by the teacher.", "The boys have punished the teacher.", "The boys were punished by the teacher.", "The boys punished by the teacher."], 2, "The simple past active becomes “were” plus the past participle in the passive."],
+["He is too weak ___ walk.", ["to", "for", "that he can", "so as"], 0, "The structure is “too + adjective + to + verb”."],
+["In “Although he was tired, he kept working”, the first clause is a", ["main clause", "noun clause", "relative clause", "subordinate clause of concession"], 3, "“Although” introduces a clause that expresses contrast and depends on the main clause."],
+["His ___ speech moved the audience.", ["power", "powerful", "powerfully", "empower"], 1, "An adjective is needed here to describe the noun “speech”."],
+["“As busy as a bee” is an example of a", ["metaphor", "hyperbole", "irony", "simile"], 3, "It compares two things using “as”."],
+["Which of these is a complex sentence?", ["The bell rang and the students left.", "The students left.", "When the bell rang, the students left.", "The bell rang, so the students left."], 2, "A complex sentence has a main clause and a subordinate clause (“When the bell rang”)."],
+["“The thief was caught red-handed.” This means he was caught", ["with blood on his hands", "while committing the crime", "by a red-haired man", "long after the crime"], 1, "“Red-handed” means in the very act of doing something wrong."],
+["Choose the word opposite in meaning to generous.", ["stingy", "kind", "rich", "careful"], 0, "“Stingy” means unwilling to give or spend."],
+["Complete the question tag: “Let us go home, ___?”", ["will we", "don’t we", "shall we", "aren’t we"], 2, "After “Let us…” the tag is “shall we?”"]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Literature in English quiz</h1>
-  <p class="sub">25 harder questions on poetry, drama, prose, figures of speech and African literature</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on poetry, drama, prose, figures of speech and African literature</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["The antagonist in a story is",["the main hero","the character who opposes the protagonist","the narrator","a minor friend of the hero"],1,"The antagonist creates the conflict that the main character must face."],
 ["The final resolution of a plot, where the loose ends are tied up, is called the",["exposition","climax","denouement","complication"],2,"Denouement comes after the climax and shows the outcome of the story."],
 ["Blank verse is",["rhymed couplets","unrhymed iambic pentameter","free verse with no metre","four-line stanzas"],1,"It has a regular metre of ten syllables per line but no rhyme, and Shakespeare used it in his plays."]
+,
+["The central character of a play or novel is the", ["antagonist", "narrator", "protagonist", "chorus"], 2, "The protagonist is the main character around whom the plot revolves."],
+["A play written mainly to make the audience laugh is a", ["comedy", "tragedy", "epic", "elegy"], 0, "Comedies usually have a happy ending."],
+["A poem that tells a story in short stanzas, often meant to be sung, is a", ["sonnet", "ode", "elegy", "ballad"], 3, "Ballads traditionally tell stories of love, adventure or tragedy."],
+["An ode is a poem that", ["mourns the dead", "praises or celebrates a person, thing or idea", "tells a joke", "has exactly fourteen lines"], 1, "Odes are usually long and written in a formal, elevated style."],
+["The repetition of consonant sounds within and at the end of nearby words is", ["assonance", "onomatopoeia", "personification", "consonance"], 3, "Assonance is the repetition of vowel sounds."],
+["Words that imitate sounds, such as “buzz” and “hiss”, are examples of", ["alliteration", "hyperbole", "onomatopoeia", "irony"], 2, "The sound of the word echoes its meaning."],
+["A line of verse with ten syllables in an unstressed-stressed pattern is called", ["trochaic tetrameter", "iambic pentameter", "dactylic hexameter", "free verse"], 1, "Shakespeare wrote most of his plays in this metre."],
+["The last two lines of a Shakespearean sonnet usually form a", ["rhyming couplet", "quatrain", "sestet", "octave"], 0, "The couplet often sums up the poem’s message."],
+["In drama, an act is divided into smaller units called", ["chapters", "stanzas", "scenes", "cantos"], 2, "A scene usually has a single setting or time."],
+["Stage directions in a play are", ["instructions about movement, setting and delivery", "lines spoken by the audience", "a summary of the plot", "the playwright’s biography"], 0, "They guide the actors and the director."],
+["A conversation between two or more characters in a play is", ["soliloquy", "aside", "epilogue", "dialogue"], 3, "Dialogue moves the plot and reveals character."],
+["A brief remark made by an actor to the audience, unheard by the other characters, is an", ["epilogue", "aside", "soliloquy", "monologue"], 1, "Asides let the audience know a character’s private thoughts."],
+["Saying the opposite of what is meant, for effect, is", ["metaphor", "simile", "pun", "irony"], 3, "It is often used for humour or criticism."],
+["A pun is", ["a long speech", "a comparison using like", "a play on words with similar sounds or double meanings", "a story with a moral"], 2, "It is used for humour or emphasis."],
+["A fable is a short story that", ["records real historical events", "teaches a moral lesson, often with animal characters", "expresses romantic love", "is performed on stage only"], 1, "Aesop’s fables are famous examples."],
+["A long narrative poem about the deeds of a hero is an", ["epic", "lyric", "sonnet", "haiku"], 0, "Examples include Homer’s Iliad and the Sundiata epic."],
+["A short poem that expresses the personal feelings of the poet is a", ["epic", "ballad", "lyric", "satire"], 2, "Lyric poetry is usually musical and emotional."],
+["The setting of a story refers to", ["the time and place of the action", "the main idea", "the author’s name", "the ending"], 0, "It also gives the mood and atmosphere."],
+["The theme of a literary work is", ["its length", "its title only", "its list of characters", "its central idea or message"], 3, "Examples of themes include love, justice and betrayal."],
+["A character who does not change during a story is", ["a dynamic character", "a static character", "a round character", "a narrator"], 1, "A dynamic character changes as a result of the events."],
+["A story told by a character who uses “I” is told from the", ["third-person point of view", "omniscient point of view", "objective point of view", "first-person point of view"], 3, "The narrator is part of the story."],
+["Wole Soyinka wrote the play", ["The Gods Are Not to Blame", "Things Fall Apart", "The Lion and the Jewel", "The Joys of Motherhood"], 2, "It is a comedy about Sidi, Baroka and Lakunle."],
+["Chimamanda Ngozi Adichie wrote", ["Things Fall Apart", "Purple Hibiscus", "Arrow of God", "Second Class Citizen"], 1, "It was published in 2003."],
+["Flora Nwapa is best known for the novel", ["Efuru", "Purple Hibiscus", "So Long a Letter", "The Joys of Motherhood"], 0, "Efuru (1966) was the first novel in English by a Nigerian woman."],
+["Mariama Bâ wrote", ["Efuru", "Nervous Conditions", "So Long a Letter", "Second Class Citizen"], 2, "It is an epistolary novel set in Senegal."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

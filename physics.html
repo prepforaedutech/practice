@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Physics quiz</h1>
-  <p class="sub">25 harder questions on mechanics, heat, waves, optics, electricity and modern physics</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on mechanics, heat, waves, optics, electricity and modern physics</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["A ball is thrown vertically upward at 20 m/s. What maximum height does it reach? (g = 10 m/s²)",["10 m","20 m","40 m","200 m"],1,"h = u² ÷ 2g = 400 ÷ 20 = 20 m."],
 ["A solid weighs 8 N in air and 6 N when fully immersed in water. What is the upthrust?",["14 N","6 N","8 N","2 N"],3,"Upthrust = weight in air − apparent weight in water = 2 N."],
 ["Which of these electromagnetic waves has the highest frequency?",["Infrared","Ultraviolet","Radio waves","Gamma rays"],3,"Gamma rays are at the high-frequency, short-wavelength end of the spectrum."]
+,
+["The SI unit of power is the", ["joule", "newton", "watt", "pascal"], 2, "Power is the rate of doing work, measured in watts (joules per second)."],
+["A body of mass 2 kg moves with a velocity of 5 m/s. What is its kinetic energy?", ["25 J", "10 J", "50 J", "12.5 J"], 0, "KE = ½mv² = ½ × 2 × 25 = 25 J."],
+["A stone is dropped from a height of 45 m. How long does it take to reach the ground? (g = 10 m/s²)", ["4.5 s", "9 s", "2 s", "3 s"], 3, "t = √(2h/g) = √(90/10) = 3 s."],
+["A machine is 80% efficient. If the input energy is 500 J, what is the useful output?", ["625 J", "400 J", "100 J", "80 J"], 1, "Output = 80% × 500 = 400 J."],
+["What is the pressure at a depth of 5 m in water of density 1,000 kg/m³? (g = 10 m/s²)", ["5,000 Pa", "500 Pa", "500,000 Pa", "50,000 Pa"], 3, "P = ρgh = 1,000 × 10 × 5 = 50,000 Pa."],
+["Which of these is a vector quantity?", ["Speed", "Mass", "Velocity", "Temperature"], 2, "Velocity has both magnitude and direction."],
+["The mirror used as a driver’s rear-view mirror is a", ["concave mirror", "convex mirror", "plane mirror", "parabolic mirror"], 1, "A convex mirror gives a wide field of view and an upright, diminished image."],
+["The splitting of white light into its colours, as in a rainbow, is called", ["dispersion", "diffraction", "polarisation", "interference"], 0, "Different colours are refracted by different amounts, so they separate."],
+["The SI unit of electric charge is the", ["ampere", "volt", "coulomb", "farad"], 2, "One coulomb is the charge carried by a current of one ampere in one second."],
+["A current of 3 A flows through a resistor for 10 s. What charge passes?", ["30 C", "3.3 C", "13 C", "0.3 C"], 0, "Q = It = 3 × 10 = 30 C."],
+["Hooke’s law states that, within the elastic limit, the extension of a spring is proportional to", ["the length of the spring", "the mass of the spring", "its temperature", "the applied force"], 3, "Force and extension are directly proportional until the elastic limit is passed."],
+["What is the resistance of a lamp rated 100 W, 200 V?", ["2 ohms", "400 ohms", "0.5 ohms", "20,000 ohms"], 1, "R = V²/P = 40,000 ÷ 100 = 400 ohms."],
+["The magnetic field around a long straight current-carrying wire is", ["parallel to the wire", "radial, pointing away from the wire", "zero", "a set of circles around the wire"], 3, "The field lines form concentric circles in a plane perpendicular to the wire."],
+["A device that changes alternating current to direct current is a", ["transformer", "generator", "rectifier", "capacitor"], 2, "Diodes in a rectifier let current flow in one direction only."],
+["The time taken for a pendulum to complete one oscillation is its", ["frequency", "period", "amplitude", "wavelength"], 1, "The period is the time for one complete cycle."],
+["Sound cannot travel through", ["a vacuum", "water", "steel", "air"], 0, "Sound needs a material medium because it is carried by vibrating particles."],
+["A wave has a frequency of 500 Hz and a speed of 340 m/s. What is its wavelength?", ["1.47 m", "170,000 m", "0.68 m", "6.8 m"], 2, "λ = v ÷ f = 340 ÷ 500 = 0.68 m."],
+["Short-sightedness (myopia) is corrected with a", ["concave lens", "convex lens", "cylindrical lens", "plane glass"], 0, "A diverging lens moves the image back onto the retina."],
+["The change of a solid directly into a gas is called", ["evaporation", "condensation", "fusion", "sublimation"], 3, "Iodine and dry ice are examples of substances that sublime."],
+["The specific latent heat of fusion is the heat needed to change", ["unit mass of a liquid to gas at its boiling point", "unit mass of a solid to liquid without a change in temperature", "unit mass of a substance by 1 kelvin", "a gas to a liquid at constant pressure"], 1, "Heat is absorbed to break bonds during melting while the temperature stays constant."],
+["Which radiation has the greatest penetrating power?", ["Alpha particles", "Beta particles", "Visible light", "Gamma rays"], 3, "Gamma rays can pass through several centimetres of lead, while alpha particles are stopped by paper."],
+["The process in which two light nuclei join to form a heavier nucleus is", ["nuclear fission", "radioactive decay", "nuclear fusion", "ionisation"], 2, "Fusion powers the Sun by combining hydrogen nuclei."],
+["A 10 N force acts on a 2 kg object, and friction of 4 N opposes the motion. What is the acceleration?", ["5 m/s²", "3 m/s²", "7 m/s²", "2 m/s²"], 1, "Net force = 10 − 4 = 6 N, and a = 6 ÷ 2 = 3 m/s²."],
+["What is the moment of a 20 N force acting at a perpendicular distance of 0.5 m from a pivot?", ["10 N m", "40 N m", "0.025 N m", "20.5 N m"], 0, "Moment = force × perpendicular distance = 20 × 0.5 = 10 N m."],
+["An object placed at the principal focus of a convex lens forms an image at", ["the centre of curvature", "twice the focal length", "infinity", "the optical centre"], 2, "The refracted rays emerge parallel, so the image forms at infinity."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

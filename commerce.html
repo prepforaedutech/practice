@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Commerce quiz</h1>
-  <p class="sub">25 harder questions on trade, banking, insurance, business organisations, documents and transport</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on trade, banking, insurance, business organisations, documents and transport</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["A cash discount is usually allowed for",["prompt payment","buying in bulk","late payment","retailers only"],0,"It encourages customers to pay early."],
 ["Goods cost ₦800 and are sold with a 25% mark-up on cost. What is the selling price?",["₦200","₦1,025","₦1,000","₦960"],2,"Mark-up = 25% × 800 = ₦200, so the selling price is ₦1,000."],
 ["The main difficulty of the barter system is the",["double coincidence of wants","lack of storage","too many banks","inflation"],0,"Each person must find someone who both has what they want and wants what they offer."]
+,
+["The main function of a retailer is to", ["manufacture goods", "sell only to wholesalers", "sell goods to final consumers", "transport goods abroad"], 2, "Retailers are the last link in the chain of distribution."],
+["A sole proprietorship is owned by", ["one person", "two to twenty persons", "the government", "shareholders"], 0, "The owner runs the business and takes all the profit and risk."],
+["Which document gives a company legal existence?", ["Prospectus", "Invoice", "Bill of lading", "Certificate of incorporation"], 3, "It is issued after registration with the Corporate Affairs Commission."],
+["A prospectus is issued by a company to", ["report its profits to the tax authority", "invite the public to buy its shares", "order raw materials", "list its employees"], 1, "It gives details of the company and the shares on offer."],
+["The Articles of Association of a company state", ["the objects of the company only", "its audited accounts", "its sales targets", "the internal rules of the company"], 3, "They deal with matters such as directors’ powers and meetings."],
+["A public enterprise is owned by", ["shareholders only", "a family", "the government", "a cooperative union"], 2, "Examples are state-owned corporations."],
+["Which of these is a function of the Central Bank of Nigeria?", ["Giving personal loans to customers", "Issuing currency", "Selling insurance", "Running supermarkets"], 1, "The central bank is the sole issuer of legal tender."],
+["A bank draft is", ["a cheque drawn by a bank on itself", "a cheque from a customer", "a credit note", "a receipt"], 0, "It is a safe means of payment because the bank guarantees it."],
+["A standing order instructs a bank to", ["pay different amounts whenever needed", "close an account", "pay a fixed amount regularly to a named person", "print statements"], 2, "It is used for regular payments such as rent."],
+["An ATM is used to", ["withdraw cash from an account", "issue shares", "clear cheques", "print money"], 0, "ATM stands for automated teller machine."],
+["The principle that insurance should not be a source of profit is", ["contribution", "subrogation", "proximate cause", "indemnity"], 3, "The insured is restored to the position before the loss and no better."],
+["Insurance against the loss of goods in transit by sea is", ["life insurance", "marine insurance", "fire insurance", "motor insurance"], 1, "It covers ships and cargo."],
+["The person who takes out an insurance policy is the", ["insurer", "underwriter", "broker", "insured (policyholder)"], 3, "The insurer is the company that provides the cover."],
+["The amount paid to an insurance company for cover is the", ["claim", "dividend", "premium", "commission"], 2, "The premium is paid regularly or as a lump sum."],
+["Which of these is an advantage of road transport?", ["It is the cheapest for bulky goods over long distances", "Door-to-door delivery", "It is the fastest over long distances", "It carries enormous loads cheaply"], 1, "Road transport can reach places that other modes cannot."],
+["Air transport is best suited to carrying", ["perishable and high-value goods", "heavy bulky goods", "cheap raw materials", "local deliveries only"], 0, "It is fast, although it is expensive."],
+["Pipelines are mainly used to transport", ["perishable food", "passengers", "oil and gas", "vehicles"], 2, "They are a cheap way of moving liquids and gases over long distances."],
+["Warehousing creates", ["time utility", "place utility", "form utility", "possession utility"], 0, "Goods are stored until they are needed."],
+["Transport creates", ["time utility", "form utility", "possession utility", "place utility"], 3, "It moves goods to where they are needed."],
+["Which of these is a form of mass-media advertising?", ["Personal letters", "Television", "Whispering", "Door-to-door visits"], 1, "Television reaches a large audience."],
+["A trade fair is held to", ["collect taxes", "train workers", "print money", "display and promote goods to buyers"], 3, "Producers show their products to traders and customers."],
+["Which document is issued when goods are delivered to a buyer?", ["Purchase order", "Prospectus", "Delivery note", "Cheque"], 2, "The buyer signs it to confirm receipt of the goods."],
+["Customs duty is charged on", ["locally made goods", "imported goods", "salaries", "land"], 1, "It is collected at the port of entry."],
+["Which of these is a form of foreign trade?", ["Importation of goods", "Hawking in a local market", "Shopping in one town", "Barter between two villages"], 0, "Foreign trade is trade between countries."],
+["In international trade, “FOB” stands for", ["freight only business", "final order bill", "free on board", "first on board"], 2, "The seller pays for the goods to be loaded onto the ship."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

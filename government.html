@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Government quiz</h1>
-  <p class="sub">25 harder questions on political concepts, Nigerian constitutions, institutions and international organisations</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on political concepts, Nigerian constitutions, institutions and international organisations</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["The Public Complaints Commission serves as the",["court of appeal","ombudsman that investigates citizens’ complaints against public administration","anti-corruption agency","electoral body"],1,"An ombudsman investigates cases of maladministration and unfair treatment."],
 ["Laws made by military governments in Nigeria were known as",["Acts of parliament","decrees","executive bills","referendums"],1,"Military rulers governed by decrees, which were issued without a legislature."],
 ["Under the 1999 Constitution, a Nigerian President can serve a maximum of",["one six-year term","two four-year terms","three four-year terms","two five-year terms"],1,"The constitution limits the President to two terms of four years each."]
+,
+["A system in which power is held by a small ruling group is", ["democracy", "anarchy", "oligarchy", "republic"], 2, "“Oligarchy” means rule by a few."],
+["The National Assembly of Nigeria consists of", ["the Senate and the House of Representatives", "the Senate and the Council of State", "the House of Assembly and the Senate", "the Federal Executive Council and the House"], 0, "It is a bicameral legislature."],
+["The head of the judiciary in Nigeria is the", ["Attorney-General of the Federation", "President of the Court of Appeal", "Senate President", "Chief Justice of Nigeria"], 3, "The Chief Justice heads the Supreme Court and the judiciary."],
+["The law-making body of a state in Nigeria is the", ["State Executive Council", "State House of Assembly", "Local Government Council", "Senate"], 1, "Each of the 36 states has a House of Assembly."],
+["The third tier of government in Nigeria is the", ["state government", "federal government", "regional government", "local government"], 3, "Nigeria has federal, state and local governments."],
+["The Federal Character principle aims to", ["give more power to the central government", "create more states", "ensure fair representation of all states in government appointments", "promote one language"], 2, "It is meant to prevent the dominance of any section of the country."],
+["Democracy means", ["government by the elite", "government by the people", "government by one person", "government by the military"], 1, "The word comes from Greek words for people and rule."],
+["Which of these is a feature of a federal system?", ["Division of powers between the central and state governments", "Supreme power at the centre only", "No written constitution", "No state governments"], 0, "In a federation, powers are shared constitutionally between levels of government."],
+["The right to vote and to be voted for is called", ["naturalisation", "sovereignty", "franchise (suffrage)", "legitimacy"], 2, "Suffrage is the right of citizens to take part in elections."],
+["Sovereignty means", ["the supreme power of a state to make and enforce laws", "the right to vote", "a state’s membership of the UN", "the power of the judiciary alone"], 0, "A sovereign state is not under the control of any outside power."],
+["Which of these is a way of becoming a Nigerian citizen?", ["Inheritance of property", "Payment of taxes", "Voting", "Registration"], 3, "The constitution provides for citizenship by birth, registration and naturalisation."],
+["A constitution that is difficult to amend is described as", ["flexible", "rigid", "unwritten", "unitary"], 1, "A rigid constitution needs a special procedure for amendment."],
+["The doctrine of checks and balances ensures that", ["the executive controls the legislature", "the judiciary makes laws", "the military runs the government", "no arm of government becomes too powerful"], 3, "Each arm can limit the powers of the others."],
+["The organ of government that implements laws is the", ["legislature", "judiciary", "executive", "electorate"], 2, "The President or Governor and his ministers carry out the laws."],
+["A bill in the legislature is", ["an approved law", "a proposed law", "a court judgment", "a tax receipt"], 1, "It becomes law only after it has been passed and assented to."],
+["The Commonwealth of Nations is an association of", ["mostly former British territories", "African countries only", "Islamic states", "former French territories"], 0, "Members include Nigeria, Ghana, India and the United Kingdom."],
+["OPEC stands for", ["Organisation of Petroleum Economic Control", "Organisation of Producers of Energy Commodities", "Organisation of the Petroleum Exporting Countries", "Oil Producers’ Economic Council"], 2, "OPEC coordinates the oil policies of its member countries."],
+["The headquarters of the African Union is in", ["Addis Ababa", "Abuja", "Nairobi", "Accra"], 0, "The AU Commission is in Ethiopia’s capital."],
+["The headquarters of ECOWAS is in", ["Lagos", "Dakar", "Accra", "Abuja"], 3, "The ECOWAS Commission is based in Abuja."],
+["The International Court of Justice sits at", ["Geneva", "The Hague", "New York", "Paris"], 1, "It is the principal judicial organ of the United Nations."],
+["Which of these is a permanent member of the UN Security Council?", ["Germany", "India", "Japan", "China"], 3, "The five permanent members are China, France, Russia, the UK and the USA."],
+["A one-party state", ["has many equal parties", "has no government", "allows only one political party to govern", "is ruled by a monarch"], 2, "Opposition parties are not allowed."],
+["In a parliamentary system, the head of government is the", ["President in all cases", "Prime Minister", "Chief Justice", "Speaker"], 1, "The Prime Minister is usually the leader of the majority party."],
+["Which of these protects the professional interests of its members?", ["A trade union", "A political party", "The armed forces", "An electoral commission"], 0, "Trade unions are a type of pressure group."],
+["Who was Nigeria’s first indigenous Governor-General?", ["Abubakar Tafawa Balewa", "Obafemi Awolowo", "Nnamdi Azikiwe", "Ahmadu Bello"], 2, "Azikiwe held the post from 1960 and became President in 1963."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

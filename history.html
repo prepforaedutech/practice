@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB History quiz</h1>
-  <p class="sub">25 harder questions on pre-colonial states, colonial rule, nationalism and post-independence Nigeria</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on pre-colonial states, colonial rule, nationalism and post-independence Nigeria</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["Who became Nigeria’s executive President in 1979?",["Shehu Shagari","Nnamdi Azikiwe","Moshood Abiola","Olusegun Obasanjo"],0,"Shehu Shagari of the NPN won the 1979 election, and Obasanjo handed over power to him."],
 ["Abuja officially replaced Lagos as Nigeria’s capital in",["1976","1985","1991","1999"],2,"The decision to move the capital was taken in 1976, and the official move took place in December 1991."],
 ["Nigeria’s Fourth Republic began in",["1993","1979","2003","1999"],3,"Civilian rule was restored on 29 May 1999 with Olusegun Obasanjo as President."]
+,
+["Ile-Ife is regarded by tradition as the", ["capital of the Hausa", "centre of the Nupe", "cradle of the Yoruba", "origin of the Igbo"], 2, "The Yoruba trace their origin to Oduduwa and Ile-Ife."],
+["The title of the ruler of Ile-Ife is", ["Ooni", "Alaafin", "Oba of Benin", "Emir"], 0, "Alaafin is the title of the ruler of Oyo."],
+["The ruler of Kano is called the", ["Oba", "Obi", "Ooni", "Emir"], 3, "Emir is the Hausa-Fulani title for a ruler."],
+["The Nri kingdom was famous for", ["slave raiding", "its ritual and religious influence among the Igbo", "cavalry warfare", "Islamic scholarship"], 1, "The Eze Nri was a priest-king with spiritual authority."],
+["The Aro were mainly known for", ["cavalry conquest", "Islamic jihad", "gold mining", "trade and the Ibini Ukpabi oracle"], 3, "The Aro built a network of trade routes and settlements across Igboland."],
+["Mansa Musa of Mali is remembered for his", ["defeat of Songhai", "founding of Sokoto", "pilgrimage to Makkah in 1324", "invasion of Egypt"], 2, "He travelled with so much gold that prices fell in Cairo."],
+["Timbuktu was famous in the Mali and Songhai empires as a centre of", ["iron smelting only", "learning and trade", "fishing", "shipbuilding"], 1, "It had famous mosques, scholars and libraries."],
+["The trans-Saharan trade mainly exchanged", ["gold and slaves for salt and cloth", "oil for guns", "cocoa for tea", "rubber for cars"], 0, "Salt from the desert was traded for West African gold."],
+["The Portuguese first reached the Benin coast in the", ["13th century", "18th century", "15th century", "20th century"], 2, "They arrived around 1485 and began trading with the Oba."],
+["Which explorer traced the course of the River Niger to its mouth in 1830?", ["Richard Lander", "Mungo Park", "Hugh Clapperton", "Heinrich Barth"], 0, "Richard Lander and his brother John followed the river to the sea."],
+["Mungo Park was a Scottish explorer who travelled along the", ["Lake Chad", "Congo River", "Zambezi", "River Niger"], 3, "He explored the Niger in the late 18th century and early 19th century."],
+["Mary Slessor is remembered for her work in", ["Lagos, where she served as governor", "Calabar, where she opposed the killing of twins", "Kano, where she ruled as emir", "Ibadan, where she traded"], 1, "She was a Scottish missionary who campaigned to protect twins and their mothers."],
+["Samuel Ajayi Crowther was the first", ["Governor of Lagos", "President of Nigeria", "Emir of Ilorin", "African Anglican bishop"], 3, "He was consecrated in 1864."],
+["The Amalgamation of 1914 joined the", ["Lagos and Benin", "Western and Eastern Regions", "Northern and Southern Protectorates", "Nigeria and Ghana"], 2, "Lord Lugard became the first Governor-General of Nigeria."],
+["The Richards Constitution of 1946 divided the country into", ["two regions", "three regions", "four regions", "six regions"], 1, "They were the Northern, Western and Eastern Regions."],
+["The Macpherson Constitution of 1951 gave Nigerians", ["greater participation, including ministerial positions", "full independence", "no role in government", "a military role"], 0, "It introduced elections and Nigerian ministers."],
+["The Nigerian Youth Movement was formed in", ["1914", "1944", "1934", "1951"], 2, "It was founded in Lagos and demanded self-government."],
+["The Northern People’s Congress was led by", ["Ahmadu Bello", "Nnamdi Azikiwe", "Obafemi Awolowo", "Aminu Kano"], 0, "Sir Ahmadu Bello, the Sardauna of Sokoto, was its leader."],
+["The West African Students’ Union (WASU) was formed in London in", ["1900", "1945", "1960", "1925"], 3, "Ladipo Solanke was one of its founders."],
+["The Nigerian National Democratic Party (NNDP), formed in 1923, was founded by", ["Nnamdi Azikiwe", "Herbert Macaulay", "Ahmadu Bello", "Obafemi Awolowo"], 1, "It was the first political party in Nigeria."],
+["Nigeria’s independence constitution provided for", ["a presidential system", "a unitary military government", "a one-party system", "a federal system with a parliamentary government"], 3, "The Prime Minister led the government."],
+["The Western Region crisis of 1962 involved a dispute between", ["Ahmadu Bello and Azikiwe", "Gowon and Ojukwu", "Obafemi Awolowo and Samuel Akintola", "Balewa and Macaulay"], 2, "The Action Group split into two groups, and a state of emergency was declared."],
+["Biafra’s secession was declared in", ["January 1966", "May 1967", "July 1966", "May 1970"], 1, "Lt-Col Odumegwu Ojukwu declared it on 30 May 1967."],
+["The Nigerian Civil War began in", ["July 1967", "January 1966", "May 1960", "October 1970"], 0, "Federal troops began a military action against Biafra in July 1967."],
+["The head of the military government that took over in July 1966 was", ["Aguiyi-Ironsi", "Murtala Muhammed", "Yakubu Gowon", "Olusegun Obasanjo"], 2, "Gowon became Head of State after the July 1966 coup."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

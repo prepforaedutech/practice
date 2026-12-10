@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB Economics quiz</h1>
-  <p class="sub">25 harder questions on demand and supply, elasticity, national income, money, costs and trade</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on demand and supply, elasticity, national income, money, costs and trade</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["Structural unemployment is caused by",["seasonal changes in demand","a fall in aggregate demand","people changing jobs voluntarily","a mismatch between workers’ skills and the jobs available after industrial change"],3,"Technology and industry changes leave some workers with skills that employers no longer need."],
 ["Cost-push inflation is caused by",["too much money chasing too few goods","rising costs of production","a fall in exports","high savings"],1,"When wages and raw material costs rise, producers raise their prices."],
 ["Which of these is an example of a capital good?",["Bread","Machinery","A television set at home","Clothes"],1,"Capital goods are used to produce other goods, whereas the other items are consumer goods."]
+,
+["The basic economic problem is", ["inflation", "unemployment", "scarcity of resources relative to human wants", "poverty only"], 2, "Resources are limited, but wants are unlimited, so choices must be made."],
+["Which of these is a factor of production?", ["Land", "Money", "Profit", "Tax"], 0, "The factors are land, labour, capital and entrepreneur."],
+["The reward for entrepreneurship is", ["rent", "wages", "interest", "profit"], 3, "The entrepreneur takes risks and receives profit."],
+["The reward for land is", ["interest", "rent", "wages", "profit"], 1, "Rent is the payment for the use of land."],
+["A good whose demand rises when income rises is", ["an inferior good", "a free good", "a public good", "a normal good"], 3, "Its income elasticity of demand is positive."],
+["According to the law of demand, as price rises, quantity demanded", ["rises", "stays constant", "falls", "doubles"], 2, "Other things being equal, there is an inverse relationship between price and quantity demanded."],
+["A rightward shift of the supply curve can be caused by", ["a rise in production costs", "an improvement in technology", "a fall in the number of producers", "a tax on producers"], 1, "Better technology lowers costs, so producers supply more at every price."],
+["Total revenue is equal to", ["price multiplied by quantity sold", "price plus quantity", "profit minus cost", "average cost multiplied by quantity"], 0, "TR = P × Q."],
+["A firm sells 50 units at 40 each, and its total cost is 1,500. What is its profit?", ["2,000", "1,500", "500", "3,500"], 2, "Revenue is 2,000, and 2,000 − 1,500 = 500."],
+["A market with only one seller is a", ["monopoly", "oligopoly", "perfect competition", "monopolistic competition"], 0, "A monopolist is the sole supplier of a good."],
+["An example of an indirect tax is", ["personal income tax", "company income tax", "capital gains tax", "customs duty"], 3, "Indirect taxes are charged on goods and services, not on income."],
+["The money market deals with", ["long-term loans only", "short-term loans and securities", "shares only", "foreign goods"], 1, "It handles funds borrowed or lent for a year or less."],
+["The capital market deals with", ["short-term bills only", "daily cash", "foreign exchange only", "long-term funds such as shares and bonds"], 3, "It provides funds for long-term investment."],
+["The stock exchange deals mainly in", ["foreign currency only", "agricultural goods", "shares and bonds", "consumer goods"], 2, "It is a market for buying and selling securities."],
+["Money that must be accepted by law in payment of a debt is", ["near money", "legal tender", "a bank draft", "a credit card"], 1, "Naira notes and coins are legal tender in Nigeria."],
+["Inflation is a", ["persistent rise in the general price level", "rise in the price of one good", "fall in the value of exports", "rise in unemployment"], 0, "It reduces the purchasing power of money."],
+["Deflation is a", ["rise in prices", "rise in the money supply", "persistent fall in the general price level", "fall in interest rates only"], 2, "It is the opposite of inflation."],
+["Gross Domestic Product measures", ["the total value of goods and services produced within a country in a year", "the total income of government", "the value of exports", "the savings of citizens"], 0, "GDP is the main measure of a country’s output."],
+["Per capita income is", ["national income multiplied by population", "government income", "national savings", "national income divided by population"], 3, "It gives the average income per person."],
+["Which of these is a direct tax?", ["Value added tax", "Personal income tax", "Import duty", "Excise duty"], 1, "Direct taxes are paid by the person or company on whom they are levied."],
+["A favourable balance of trade occurs when", ["imports exceed exports", "imports equal taxes", "both are zero", "exports exceed imports"], 3, "The country earns more from exports than it spends on imports."],
+["Barter is", ["exchange using money", "exchange using cheques", "the direct exchange of goods for goods", "the exchange of shares"], 2, "It needs a double coincidence of wants."],
+["A cartel is", ["a single seller", "a group of producers who agree to control price or output", "a trade union", "a government department"], 1, "OPEC is an example of an international cartel."],
+["Division of labour leads to", ["specialisation and increased output", "lower productivity", "reduced skill", "less trade"], 0, "Workers become more skilled at a particular task."],
+["The law of diminishing returns states that", ["output always increases at a constant rate", "output falls immediately", "adding more of a variable factor to a fixed factor eventually gives smaller extra output", "costs never rise"], 2, "At some point each additional unit of the variable input adds less to output."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

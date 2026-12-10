@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB IRS quiz</h1>
-  <p class="sub">25 harder questions on the Qur’an, Hadith, Islamic history, worship and Islamic law</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on the Qur’an, Hadith, Islamic history, worship and Islamic law</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["When a daughter inherits together with a son, her share is",["equal to the son’s share","half of the son’s share","double the son’s share","nothing"],1,"The Qur’an (4:11) gives the son twice the share of the daughter."],
 ["The Sokoto Caliphate was founded by",["Muhammad Bello","Al-Kanemi","Askia Muhammad","Usman dan Fodio"],3,"Usman dan Fodio led the 1804 jihad and established the caliphate."],
 ["Askia Muhammad the Great is associated with which empire?",["Mali","Ghana","Songhai","Kanem-Bornu"],2,"He ruled Songhai in the late 15th and early 16th centuries and made a famous pilgrimage to Makkah."]
+,
+["The Prophet Muhammad (SAW) was born in the city of", ["Madinah", "Taif", "Makkah", "Jerusalem"], 2, "He was born in Makkah in about 570 CE."],
+["The mother of the Prophet (SAW) was", ["Aminah", "Khadijah", "Halimah", "Aishah"], 0, "Aminah bint Wahb died when the Prophet was a young child."],
+["The first wife of the Prophet (SAW) was", ["Aishah", "Hafsah", "Zaynab", "Khadijah"], 3, "Khadijah bint Khuwaylid was also the first person to accept Islam."],
+["Who was the first adult man to accept Islam?", ["Umar", "Abu Bakr", "Uthman", "Hamzah"], 1, "Abu Bakr later became the first caliph."],
+["The Night Journey (Isra and Mi‘raj) is associated with the obligation of", ["fasting", "Zakat", "Hajj", "the five daily prayers"], 3, "The five daily prayers were made obligatory during the Mi‘raj."],
+["The Qur’an was revealed over a period of about", ["10 years", "40 years", "23 years", "63 years"], 2, "The revelation began in 610 CE and was completed in 632 CE."],
+["The Qur’an was first revealed in the month of", ["Rajab", "Ramadan", "Muharram", "Shawwal"], 1, "This is why Ramadan is the month of fasting."],
+["Laylatul Qadr is", ["the Night of Power", "the night of the Hijra", "the night of Eid", "the night of Hajj"], 0, "The Qur’an says it is better than a thousand months."],
+["The direction Muslims face when praying is called the", ["Mihrab", "Minbar", "Qiblah", "Imam"], 2, "The Qiblah is the direction of the Ka‘bah in Makkah."],
+["The call to prayer is known as", ["Adhan", "Khutbah", "Tasbih", "Hajj"], 0, "The muezzin gives the Adhan from the mosque."],
+["The Friday congregational prayer is called", ["Tarawih", "Witr", "Duha", "Jumu‘ah"], 3, "It replaces Zuhr on Fridays and includes a sermon."],
+["The special night prayers performed in Ramadan are called", ["Jumu‘ah", "Tarawih", "Janazah", "Duha"], 1, "They are offered in congregation after Isha."],
+["The funeral prayer is called", ["Salatul Istikharah", "Salatul Eid", "Salatul Witr", "Salatul Janazah"], 3, "It is offered in congregation for a deceased Muslim."],
+["Which of these is one of the articles of faith (Iman)?", ["Fasting in Ramadan", "Giving Zakat", "Belief in the angels", "Performing Hajj"], 2, "The others are pillars of Islam, which are acts of worship."],
+["How many articles of faith are there in Islam?", ["5", "6", "7", "4"], 1, "They are belief in Allah, the angels, the books, the prophets, the Last Day and destiny."],
+["The book revealed to Prophet Musa (AS) was the", ["Tawrat (Torah)", "Injil", "Zabur", "Qur’an"], 0, "The Injil was revealed to Isa, the Zabur to Dawud and the Qur’an to Muhammad (SAW)."],
+["The angel who brought the revelation to the prophets is", ["Mikail", "Israfil", "Jibril", "Izrail"], 2, "Jibril is the angel of revelation."],
+["The tawaf during Hajj is", ["walking seven times round the Ka‘bah", "running between Safa and Marwa", "standing at Arafat", "stoning the pillars"], 0, "It is done in an anticlockwise direction."],
+["Standing at Arafat takes place on the", ["1st of Muharram", "10th of Ramadan", "27th of Rajab", "9th of Dhul-Hijjah"], 3, "It is the most important rite of Hajj."],
+["Eid al-Adha commemorates", ["the end of Ramadan", "the willingness of Prophet Ibrahim (AS) to sacrifice his son", "the Hijra", "the Battle of Badr"], 1, "A ram was provided in place of the son."],
+["Riba in Islamic law means", ["charity", "trade", "inheritance", "interest or usury"], 3, "Riba is forbidden in the Qur’an."],
+["Which of these is prohibited (haram) in Islam?", ["Trading", "Giving charity", "Gambling", "Fasting"], 2, "Gambling is forbidden because it causes harm and enmity."],
+["The Prophet’s (SAW) Farewell Sermon was delivered during Hajj at", ["Uhud", "Arafat", "Madinah", "Cave Hira"], 1, "He delivered it in the 10th year after the Hijra."],
+["The second caliph of Islam was", ["Umar ibn al-Khattab", "Abu Bakr", "Uthman ibn Affan", "Ali ibn Abi Talib"], 0, "Umar ruled from 634 to 644 CE."],
+["The fourth Rightly Guided Caliph was", ["Umar", "Uthman", "Ali ibn Abi Talib", "Hasan"], 2, "Ali was the cousin and son-in-law of the Prophet (SAW)."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];

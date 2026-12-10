@@ -42,7 +42,7 @@ ul.rv li{margin-bottom:8px}
 <body>
 <div class="wrap">
   <h1>JAMB CRS quiz</h1>
-  <p class="sub">25 harder questions on the Old Testament, the Gospels, Acts and Christian teaching</p>
+  <p class="sub">Each attempt: 25 random questions from a bank of 50 on the Old Testament, the Gospels, Acts and Christian teaching</p>
   <div class="bar"><i id="pb"></i></div>
   <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
   <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
@@ -87,13 +87,39 @@ var Q=[
 ["Who was the first Christian martyr?",["James","Barnabas","Paul","Stephen"],3,"Stephen was stoned to death after his speech to the council (Acts 7)."],
 ["Saul’s conversion took place on the road to",["Jerusalem","Antioch","Damascus","Rome"],2,"Saul, later called Paul, met the risen Christ on the way to Damascus (Acts 9)."],
 ["Which of these is NOT listed as a fruit of the Spirit in Galatians 5?",["Pride","Patience","Gentleness","Self-control"],0,"The list in Galatians 5:22–23 includes love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control."]
+,
+["Who built the ark?", ["Abraham", "Moses", "Noah", "Lot"], 2, "God told Noah to build an ark to save his family and the animals from the flood (Genesis 6)."],
+["The sign of God’s covenant with Noah was", ["the rainbow", "the rod of Aaron", "circumcision", "the Sabbath"], 0, "God set the rainbow in the clouds as a promise never to flood the earth again (Genesis 9)."],
+["The tower that people built to reach heaven was at", ["Babylon", "Nineveh", "Jericho", "Babel"], 3, "God confused their language and scattered them (Genesis 11)."],
+["Which son of Isaac sold his birthright for a meal?", ["Jacob", "Esau", "Joseph", "Reuben"], 1, "Esau gave away his birthright to his brother Jacob for bread and stew (Genesis 25)."],
+["How many sons did Jacob have?", ["10", "7", "14", "12"], 3, "They became the heads of the twelve tribes of Israel."],
+["Who interpreted Pharaoh’s dreams in Egypt?", ["Moses", "Aaron", "Joseph", "Daniel"], 2, "Joseph predicted seven years of plenty followed by seven years of famine (Genesis 41)."],
+["The Israelites crossed the Red Sea under the leadership of", ["Joshua", "Moses", "Aaron", "Caleb"], 1, "God parted the waters, and the Israelites crossed on dry ground (Exodus 14)."],
+["In the wilderness, God fed the Israelites with bread called", ["manna", "unleavened bread", "showbread", "quail"], 0, "Manna appeared on the ground each morning (Exodus 16)."],
+["Who made the golden calf at Mount Sinai?", ["Moses", "Joshua", "Aaron", "Hur"], 2, "Aaron collected the people’s gold ornaments and made the calf (Exodus 32)."],
+["The city whose walls fell after the Israelites marched round it was", ["Jericho", "Ai", "Bethel", "Hebron"], 0, "The walls collapsed on the seventh day (Joshua 6)."],
+["Which prophetess and judge led Israel together with Barak?", ["Ruth", "Esther", "Hannah", "Deborah"], 3, "Deborah judged Israel under a palm tree (Judges 4)."],
+["Ruth was the great-grandmother of", ["Solomon", "David", "Samuel", "Saul"], 1, "Ruth was the mother of Obed, who was the father of Jesse, the father of David."],
+["Hannah was the mother of", ["Samson", "Saul", "David", "Samuel"], 3, "Hannah prayed for a son and dedicated Samuel to God (1 Samuel 1)."],
+["David killed which Philistine giant?", ["Og", "Sisera", "Goliath", "Nebuchadnezzar"], 2, "David defeated Goliath with a sling and a stone (1 Samuel 17)."],
+["Who was the son of Saul and the close friend of David?", ["Absalom", "Jonathan", "Joab", "Nathan"], 1, "Jonathan made a covenant of friendship with David."],
+["Which prophet rebuked David for his sin with Bathsheba?", ["Nathan", "Elijah", "Samuel", "Elisha"], 0, "Nathan told David a parable and said, “You are the man” (2 Samuel 12)."],
+["Who was thrown into the lions’ den?", ["Shadrach", "Jonah", "Daniel", "Elisha"], 2, "Daniel continued to pray to God even though it was forbidden (Daniel 6)."],
+["Shadrach, Meshach and Abednego refused to worship", ["the golden image set up by Nebuchadnezzar", "the God of Israel", "the sun", "Solomon’s temple"], 0, "They were thrown into the fiery furnace but were not harmed (Daniel 3)."],
+["The angel who announced the birth of Jesus to Mary was", ["Michael", "Raphael", "Uriel", "Gabriel"], 3, "Gabriel appeared to Mary in Nazareth (Luke 1)."],
+["Jesus was born in", ["Nazareth", "Bethlehem", "Jerusalem", "Capernaum"], 1, "Bethlehem was the city of David (Luke 2)."],
+["Who baptised Jesus?", ["Peter", "Philip", "Andrew", "John the Baptist"], 3, "John baptised Jesus in the River Jordan (Matthew 3)."],
+["How many disciples did Jesus choose?", ["7", "10", "12", "70"], 2, "The twelve were called to follow Jesus and were later called apostles."],
+["The disciple who betrayed Jesus was", ["Thomas", "Judas Iscariot", "Matthew", "Bartholomew"], 1, "He handed Jesus over for thirty pieces of silver (Matthew 26)."],
+["Jesus fed the five thousand with", ["five loaves and two fish", "seven loaves and a few fish", "two loaves and five fish", "twelve loaves"], 0, "A boy’s lunch was multiplied, and twelve baskets of leftovers were collected (John 6)."],
+["Paul was formerly known as", ["Silas", "Simon", "Saul", "Stephen"], 2, "He was called Saul before his conversion on the Damascus road."]
 ];
 var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
 function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
 function tick(){left--;render();if(left<=0){finish(true)}}
-function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q).slice(0,25);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
 function show(){
   locked=false;var q=order[i];
   $("qt").textContent=q[0];
