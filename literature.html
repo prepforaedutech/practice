@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB Literature in English Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB Literature in English quiz</h1>
+  <p class="sub">25 harder questions on poetry, drama, prose, figures of speech and African literature</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["Which sonnet form is divided into an octave and a sestet?",["Shakespearean","Spenserian","Terza rima","Petrarchan"],3,"The Petrarchan (Italian) sonnet has an eight-line octave presenting a problem and a six-line sestet that responds to it."],
+["The rhyme scheme of a Shakespearean sonnet is",["abbaabba cdecde","aabbccddeeffgg","ababcdcdefefgg","abcabcabcabcab"],2,"It has three quatrains followed by a closing rhyming couplet."],
+["An elegy is a poem that",["praises a hero","tells a story in verse","addresses a beloved","mourns the dead"],3,"An elegy expresses grief and reflection, usually for a person who has died."],
+["Dramatic irony occurs when",["the audience knows something the characters do not","the narrator tells the whole story","a character speaks to the audience","events happen by coincidence"],0,"The gap between what the audience knows and what the characters know creates tension or humour."],
+["A speech in which a character speaks his thoughts aloud while alone on stage is a",["aside","monologue to other characters","soliloquy","epilogue"],2,"A soliloquy lets the audience hear a character’s private thoughts, as in Hamlet’s “To be or not to be”."],
+["In tragedy, the hero’s fatal flaw that leads to his downfall is called",["catharsis","hamartia","peripeteia","anagnorisis"],1,"Hamartia is the error or weakness that brings about the hero’s fall."],
+["In Aristotle’s theory of tragedy, catharsis is",["the hero’s fatal flaw","a reversal of fortune","the hero’s recognition of the truth","the audience’s purging of pity and fear"],3,"The audience feels pity and fear and is emotionally cleansed by the end of the play."],
+["A play that mixes serious and comic elements is a",["farce","satire","melodrama","tragicomedy"],3,"Tragicomedy combines tragic themes with comic moments."],
+["Satire is a form of writing that",["praises heroes","exposes and ridicules human vices and follies","expresses romantic love","retells folk tales"],1,"Satire uses humour, irony and exaggeration to criticise people or society."],
+["A narrator who is not a character in the story and knows the thoughts of every character is",["first-person","third-person limited","third-person omniscient","stream-of-consciousness"],2,"An omniscient narrator sees and knows everything about all the characters."],
+["Foreshadowing in a story means",["a sudden interruption","hints of events to come","a return to the past","a summary of the plot"],1,"The writer plants clues early in the work about what will happen later."],
+["Which of these sentences shows alliteration?",["He ran as fast as the wind","Silent as the grave","Bright blue balloons bobbed above","The sky was clear"],2,"The repeated initial “b” sound is alliteration."],
+["An oxymoron is",["a figure of speech combining contradictory terms","an exaggeration","the repetition of initial consonants","a comparison using “like” or “as”"],0,"Examples include “deafening silence” and “bitter-sweet”."],
+["“The pen is mightier than the sword” uses which figure of speech?",["Simile","Onomatopoeia","Pun","Metonymy"],3,"“Pen” stands for writing and “sword” stands for military force, so one thing stands for a related idea."],
+["When a storm rages at a moment of great grief in a story, mirroring a character’s feelings, this is an example of",["pathetic fallacy","antithesis","synecdoche","litotes"],0,"The weather or nature reflects human emotion."],
+["“To err is human; to forgive, divine” is an example of",["hyperbole","personification","antithesis","apostrophe"],2,"Two contrasting ideas are placed in balanced phrases."],
+["In “Death, be not proud”, the speaker speaks directly to Death. This figure of speech is",["apostrophe","paradox","irony","euphemism"],0,"Apostrophe is the addressing of an absent person, an abstract idea or an object."],
+["Who wrote the novel Things Fall Apart?",["Wole Soyinka","Ngũgĩ wa Thiong’o","Buchi Emecheta","Chinua Achebe"],3,"Chinua Achebe published it in 1958."],
+["Who won the Nobel Prize in Literature in 1986?",["Chinua Achebe","Wole Soyinka","J. P. Clark","Ben Okri"],1,"Wole Soyinka was the first African to win the prize."],
+["The play The Gods Are Not to Blame was written by",["Ola Rotimi","Wole Soyinka","Femi Osofisan","Zulu Sofola"],0,"Ola Rotimi adapted the story of Oedipus Rex to a Yoruba setting."],
+["An epistolary novel is written mainly in the form of",["poems","songs","letters or diary entries","speeches"],2,"The story is told through documents such as letters and journal entries."],
+["Which of these novels was written by Buchi Emecheta?",["Purple Hibiscus","So Long a Letter","Half of a Yellow Sun","The Joys of Motherhood"],3,"The Joys of Motherhood (1979) explores the life of a woman in colonial Lagos."],
+["The antagonist in a story is",["the main hero","the character who opposes the protagonist","the narrator","a minor friend of the hero"],1,"The antagonist creates the conflict that the main character must face."],
+["The final resolution of a plot, where the loose ends are tied up, is called the",["exposition","climax","denouement","complication"],2,"Denouement comes after the climax and shows the outcome of the story."],
+["Blank verse is",["rhymed couplets","unrhymed iambic pentameter","free verse with no metre","four-line stanzas"],1,"It has a regular metre of ten syllables per line but no rhyme, and Shakespeare used it in his plays."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB Use of English Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB Use of English quiz</h1>
+  <p class="sub">25 harder questions on grammar, vocabulary, idioms and sentence structure</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["Neither the teacher nor the students ___ aware of the change in the timetable.",["is","are","was","has been"],1,"With neither…nor, the verb agrees with the nearer subject. “Students” is plural, so “are” is correct."],
+["Choose the word closest in meaning to the underlined word: The speaker’s remarks were pertinent to the discussion.",["irrelevant","lengthy","relevant","hostile"],2,"“Pertinent” means directly connected to the matter being discussed, so it means relevant."],
+["Choose the word opposite in meaning to tentative: The manager’s decision was tentative.",["provisional","definite","hesitant","doubtful"],1,"“Tentative” means not final or uncertain. Its opposite is definite."],
+["In the expression “to bury the hatchet”, the speaker means to",["start a fight","hide the evidence","end a quarrel","plan revenge"],2,"The idiom means to make peace after a disagreement."],
+["Which of these sentences is grammatically correct?",["The news are encouraging.","The furniture were delivered yesterday.","The police is on its way.","Mathematics is my favourite subject."],3,"“Mathematics” is singular. “News” and “furniture” are uncountable and take singular verbs, and “police” is plural."],
+["Had I known about the meeting, I ___ attended.",["would have","will have","would","had"],0,"This is the third conditional: if + past perfect (inverted here) takes “would have” + past participle."],
+["Which of these is the correct passive form of “They are building a new bridge”?",["A new bridge is built by them.","A new bridge is being built.","A new bridge has been building.","A new bridge was being built."],1,"The present continuous active becomes the present continuous passive: is/are being + past participle."],
+["“The wind whispered through the trees” is an example of",["simile","metaphor","personification","hyperbole"],2,"The wind is given a human action (whispering), which is personification."],
+["“I have told you a million times” is an example of",["hyperbole","irony","understatement","paradox"],0,"The speaker uses deliberate exaggeration for emphasis, which is hyperbole."],
+["The long drought will ___ the harvest.",["effect","affect","effects","affects"],1,"“Affect” is the verb meaning to influence. “Effect” is usually a noun meaning a result."],
+["The minister was accused ___ corruption.",["of","with","for","on"],0,"The correct collocation is “accused of”."],
+["Which sentence is grammatically correct?",["Each of the boys have submitted his assignment.","Each of the boys has submitted his assignment.","Each of the boys have submitted their assignment.","Each of the boys were submitting his assignment."],1,"“Each” is singular, so it takes “has”, and the pronoun “his” also agrees with it."],
+["Choose the word closest in meaning to ephemeral.",["short-lived","eternal","fragile","ancient"],0,"“Ephemeral” describes something that lasts only a very short time."],
+["The word ubiquitous means",["rare","present everywhere","harmful","ancient"],1,"“Ubiquitous” describes something that seems to be found everywhere at the same time."],
+["Choose the word opposite in meaning to benevolent.",["kind","generous","malevolent","charitable"],2,"“Benevolent” means well-meaning and kind. “Malevolent” means wishing harm to others."],
+["Which of these words is spelt correctly?",["accomodation","acommodation","accommodasion","accommodation"],3,"The correct spelling has a double c and a double m: accommodation."],
+["The expression “to let the cat out of the bag” means",["to reveal a secret","to free a pet","to cause trouble","to tell a lie"],0,"The idiom means to disclose something that was meant to stay hidden."],
+["She rarely visits us, ___?",["doesn’t she","is she","does she","isn’t she"],2,"“Rarely” makes the statement negative in meaning, so the question tag is positive: “does she?”"],
+["He said, “I will come tomorrow.” The correct reported form is",["He said that he will come tomorrow.","He said that he would come the next day.","He said that I would come tomorrow.","He said he comes the next day."],1,"In reported speech, “will” becomes “would”, “I” becomes “he”, and “tomorrow” becomes “the next day”."],
+["She enjoys singing, dancing and ___.",["swam","to swim","to be swimming","swimming"],3,"Items in a list should have the same grammatical form, so the -ing form is needed to match “singing” and “dancing”."],
+["Not only ___ late, but he also forgot his books.",["he was","he has been","was he","has been he"],2,"When a sentence begins with “Not only”, the auxiliary comes before the subject: “was he”."],
+["In the sentence “The man whose car was stolen reported to the police”, the clause “whose car was stolen” is a",["noun clause","adverbial clause of reason","relative (adjectival) clause","main clause"],2,"It describes the noun “man” and is introduced by the relative pronoun “whose”, so it is an adjectival clause."],
+["“Despite his wealth, Mr Bello lives frugally.” This sentence suggests that Mr Bello",["is poor","spends money wastefully","gives to charity","spends money carefully"],3,"“Frugally” means economically and carefully, in contrast to what his wealth might suggest."],
+["The judge’s verdict was final and ___.",["irrevocable","irrelevant","irresistible","irreverent"],0,"“Irrevocable” means that it cannot be changed or reversed."],
+["Choose the word opposite in meaning to candid.",["frank","open","honest","evasive"],3,"“Candid” means open and truthful. “Evasive” means avoiding a direct answer."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>

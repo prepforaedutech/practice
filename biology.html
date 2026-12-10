@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB Biology Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB Biology quiz</h1>
+  <p class="sub">25 harder questions on cells, genetics, ecology and human systems</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["Which stage of aerobic respiration produces the largest share of the ATP?",["Glycolysis","Krebs cycle","Link reaction","Electron transport chain"],3,"Oxidative phosphorylation on the inner mitochondrial membrane yields most of the ATP, using energy from reduced NAD and FAD."],
+["A red blood cell is placed in a hypertonic solution. What happens to it?",["It swells and bursts","It shrinks and becomes crenated","It becomes turgid","It stays unchanged"],1,"Water leaves by osmosis, so the cell shrinks. With no cell wall it becomes crinkled (crenated)."],
+["A competitive inhibitor reduces the rate of an enzyme reaction by",["denaturing the enzyme permanently","binding to the active site in place of the substrate","binding away from the active site to change its shape","raising the activation energy of the substrate"],1,"It resembles the substrate and competes for the active site. More substrate can overcome the inhibition."],
+["A cell with 2n = 8 is dividing by mitosis. How many chromosomes move to each pole during anaphase?",["4","16","8","2"],2,"Sister chromatids separate, and each becomes a chromosome. Each pole receives 8, which is the diploid number."],
+["Which pairing of organelle and function is correct?",["Golgi apparatus: ATP production","Nucleolus: photosynthesis","Lysosome: intracellular digestion","Centriole: protein synthesis"],2,"Lysosomes contain hydrolytic enzymes that digest worn-out organelles and engulfed material."],
+["Active transport differs from diffusion because it",["moves substances down a concentration gradient","requires energy and can move substances against the gradient","needs no carrier proteins","moves only water"],1,"Active transport uses ATP and carrier proteins to move substances from low to high concentration."],
+["Two parents are both AaBb. Assuming independent assortment, what fraction of their offspring will be aabb?",["1/4","1/8","3/16","1/16"],3,"The chance of aa is 1/4 and the chance of bb is 1/4, so the chance of both is 1/16."],
+["A woman with normal vision, whose father was colour-blind, marries a man with normal vision. What is the chance that a son is colour-blind?",["0%","25%","50%","100%"],2,"She must be a carrier (XCXc). Half of her sons receive the Xc chromosome."],
+["A heterozygous group A parent and a heterozygous group B parent can have children of which blood groups?",["A and B only","AB only","AB and O only","A, B, AB and O"],3,"IAi × IBi gives IAIB, IAi, IBi and ii, which are groups AB, A, B and O."],
+["A test cross is used to find out the genotype of an organism by crossing it with",["a homozygous recessive individual","a homozygous dominant individual","another heterozygote","an unrelated species"],0,"If any offspring show the recessive trait, the tested organism is heterozygous."],
+["A DNA template strand reads TAC GGC. What is the mRNA sequence transcribed from it?",["ATG CCG","UAC GGC","AUC CCG","AUG CCG"],3,"Each base is paired with its complement, and A pairs with U in RNA, giving AUG CCG."],
+["In codominance, a heterozygote",["shows only the dominant trait","shows an intermediate blend of the two traits","shows the traits of both alleles at once","shows only the recessive trait"],2,"Both alleles are fully expressed. The AB blood group is an example."],
+["The increase of dark peppered moths in polluted industrial areas is evidence of",["use and disuse","inheritance of acquired characters","natural selection","artificial selection"],2,"Dark moths were better camouflaged on soot-darkened trees, so more survived and reproduced."],
+["Producers fix 10,000 kJ of energy. Using the 10% rule, about how much energy reaches the secondary consumers?",["10 kJ","1,000 kJ","100 kJ","5,000 kJ"],2,"10,000 gives 1,000 kJ at the primary consumers and 100 kJ at the secondary consumers."],
+["On an S-shaped population growth curve, the flat upper phase shows that the population has reached",["its lag phase","its carrying capacity","exponential growth","extinction"],1,"At the plateau, births equal deaths because resources and space limit further growth."],
+["In a mark-recapture study, 40 animals were marked and released. A later sample of 50 contained 10 marked animals. What is the estimated population size?",["125","160","200","500"],2,"Population = (40 × 50) ÷ 10 = 200."],
+["Denitrifying bacteria in the nitrogen cycle convert",["nitrogen gas into ammonia","ammonia into nitrites","proteins into ammonia","nitrates into nitrogen gas"],3,"Denitrification returns nitrogen to the atmosphere and often occurs in waterlogged soils."],
+["Which best describes eutrophication?",["Excess nitrates and phosphates cause algal blooms and low oxygen in water","Loss of soil by wind and rain","Rise in global temperature","Death of fish from oil spills"],0,"Fertiliser run-off feeds algae. When they die, bacterial decay uses up the dissolved oxygen."],
+["Blood leaving the right ventricle of the heart travels through the",["aorta to the body","pulmonary artery to the lungs","pulmonary vein to the lungs","vena cava to the body"],1,"The right ventricle pumps deoxygenated blood to the lungs through the pulmonary artery."],
+["Which substance is normally absent from the glomerular filtrate of a healthy person?",["Glucose","Urea","Plasma proteins","Amino acids"],2,"Plasma proteins are too large to pass through the filtration barrier, while small molecules do pass."],
+["A dehydrated person releases more ADH. What is the effect on the kidney?",["Less water is reabsorbed, giving dilute urine","More water is reabsorbed, giving a small volume of concentrated urine","More glucose is excreted","More salts are filtered"],1,"ADH makes the collecting duct more permeable to water, so more water is reabsorbed into the blood."],
+["The rate of breathing is controlled mainly by the blood level of",["oxygen","glucose","nitrogen","carbon dioxide"],3,"Rising carbon dioxide lowers blood pH, and this is detected by the medulla, which speeds up breathing."],
+["Which sequence correctly shows the path of a reflex arc?",["Receptor → sensory neurone → relay neurone → motor neurone → effector","Receptor → motor neurone → relay neurone → sensory neurone → effector","Effector → sensory neurone → relay neurone → motor neurone → receptor","Receptor → relay neurone → effector → motor neurone → sensory neurone"],0,"The impulse goes from the receptor along the sensory neurone to the spinal cord, then out along the motor neurone to the effector."],
+["Bile helps digestion mainly by",["digesting proteins","emulsifying fats","digesting starch","storing glycogen"],1,"Bile salts break fat into small droplets, giving lipase a larger surface area to act on."],
+["Ovulation is triggered by a surge in the level of",["progesterone","FSH","oestrogen","LH"],3,"A sharp rise in luteinising hormone (LH) causes the mature follicle to release the egg."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>

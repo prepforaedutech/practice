@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB IRS Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB IRS quiz</h1>
+  <p class="sub">25 harder questions on the Qur’an, Hadith, Islamic history, worship and Islamic law</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["The first revelation of the Qur’an came to the Prophet (SAW) in which place?",["Cave of Thawr","Cave of Hira","Mount Uhud","Mount Arafat"],1,"The Prophet was meditating in the Cave of Hira, on the mountain of Nur near Makkah, when Angel Jibril came to him."],
+["What was the first word of the first revelation to the Prophet (SAW)?",["Bismillah","Allahu Akbar","Alhamdulillah","Iqra (Read)"],3,"The first verses revealed were the opening of Surah Al-Alaq, which begins with the command to read."],
+["The Hijra, the migration of the Prophet (SAW) from Makkah to Madinah, took place in",["610 CE","570 CE","632 CE","622 CE"],3,"The migration in 622 CE marks the start of the Islamic calendar."],
+["How many rak‘ah are in the obligatory Fajr prayer?",["Two","Three","Four","Five"],0,"Fajr has two rak‘ah. Maghrib has three, and Zuhr, Asr and Isha have four each."],
+["Which is the third pillar of Islam?",["Shahadah","Salah","Zakat","Sawm"],2,"The order is Shahadah, Salah, Zakat, Sawm and Hajj."],
+["What percentage of qualifying savings is payable as Zakat each year?",["2.5%","5%","10%","20%"],0,"Zakat on wealth that reaches the nisab and has been held for a year is 2.5%."],
+["Hajj is performed in which month of the Islamic calendar?",["Ramadan","Shawwal","Dhul-Hijjah","Muharram"],2,"The rites of Hajj take place from the 8th to the 13th of Dhul-Hijjah."],
+["The first major battle between the Muslims and the Quraysh took place at",["Uhud","Khandaq","Hunayn","Badr"],3,"Badr was fought in the second year after the Hijra, and the Muslims won despite being outnumbered."],
+["The Treaty of Hudaybiyyah was made between the Muslims and",["the Jews of Madinah","the Quraysh","the Byzantines","the Persians"],1,"This 10-year truce in 6 AH allowed the Muslims to return for pilgrimage the following year."],
+["Who was the first caliph after the death of the Prophet (SAW)?",["Umar","Uthman","Ali","Abu Bakr"],3,"Abu Bakr was chosen as the first of the Rightly Guided Caliphs."],
+["Standard copies of the Qur’an were sent to the major cities during the caliphate of",["Abu Bakr","Umar","Uthman","Ali"],2,"Uthman had the Qur’an copied in one standard script and sent copies to the main centres to keep the text uniform."],
+["How many chapters (surahs) does the Qur’an have?",["114","99","120","30"],0,"The Qur’an has 114 surahs."],
+["The longest chapter of the Qur’an is",["Al-Fatihah","Al-Ikhlas","Yasin","Al-Baqarah"],3,"Surah Al-Baqarah has 286 verses."],
+["Surah Al-Ikhlas is mainly about",["the oneness of Allah","fasting","inheritance","Hajj"],0,"It declares that Allah is One, and that He neither begets nor is begotten (Tawhid)."],
+["The second source of Islamic law, after the Qur’an, is",["Qiyas","Ijma","Ijtihad","Sunnah (Hadith)"],3,"The Prophet’s words, actions and approvals explain and supplement the Qur’an."],
+["The agreement of Muslim scholars on a legal ruling is called",["Ijma","Qiyas","Ijtihad","Fatwa"],0,"Ijma is consensus, and it is the third source of Islamic law."],
+["Qiyas as a source of Islamic law means",["consensus","revelation","reasoning by analogy","fasting"],2,"Scholars apply a ruling from the Qur’an or Sunnah to a new case that shares the same cause."],
+["Which of these invalidates wudu (ablution)?",["Eating","Talking","Walking","Passing urine"],3,"Passing urine, passing wind or deep sleep are among the things that break wudu."],
+["Eid al-Fitr is celebrated to mark",["the end of Ramadan","the completion of Hajj","the birth of the Prophet","the Hijra"],0,"It falls on the first day of Shawwal, after the month of fasting."],
+["The Islamic calendar begins from",["the birth of the Prophet","the first revelation","the Hijra","the conquest of Makkah"],2,"Caliph Umar fixed the Hijra as the starting point of the calendar."],
+["Which of these is entitled to receive Zakat?",["Rich relatives","Political leaders","The poor and the needy","Foreign tourists"],2,"The poor and the needy are the first of the categories of recipients named in the Qur’an (9:60)."],
+["In Islamic marriage, mahr is",["a dowry paid by the bride’s family","a gift paid by the groom to the bride","a marriage tax","a witness fee"],1,"The mahr is a right of the bride and is paid to her by the groom."],
+["When a daughter inherits together with a son, her share is",["equal to the son’s share","half of the son’s share","double the son’s share","nothing"],1,"The Qur’an (4:11) gives the son twice the share of the daughter."],
+["The Sokoto Caliphate was founded by",["Muhammad Bello","Al-Kanemi","Askia Muhammad","Usman dan Fodio"],3,"Usman dan Fodio led the 1804 jihad and established the caliphate."],
+["Askia Muhammad the Great is associated with which empire?",["Mali","Ghana","Songhai","Kanem-Bornu"],2,"He ruled Songhai in the late 15th and early 16th centuries and made a famous pilgrimage to Makkah."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>

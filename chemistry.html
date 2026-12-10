@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB Chemistry Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB Chemistry quiz</h1>
+  <p class="sub">25 harder questions on mole calculations, bonding, equilibrium, electrolysis, organic chemistry and analysis</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["How many moles are in 11 g of carbon dioxide? (C = 12, O = 16)",["0.25 mol","0.5 mol","4 mol","2.5 mol"],0,"Molar mass of CO₂ = 44 g/mol, so moles = 11 ÷ 44 = 0.25 mol."],
+["What mass of NaOH is needed to make 500 cm³ of 0.2 M solution? (Na = 23, O = 16, H = 1)",["2 g","4 g","8 g","40 g"],1,"Moles = 0.2 × 0.5 = 0.1 mol, and mass = 0.1 × 40 = 4 g."],
+["A compound contains 40% carbon, 6.7% hydrogen and 53.3% oxygen. What is its empirical formula? (C = 12, H = 1, O = 16)",["CHO","C₂H₄O","C₂H₂O","CH₂O"],3,"The mole ratio is C 3.33 : H 6.7 : O 3.33, which simplifies to 1 : 2 : 1."],
+["What is the oxidation number of chromium in K₂Cr₂O₇?",["+3","+7","+6","+12"],2,"2(+1) + 2x + 7(−2) = 0, so 2x = +12 and x = +6."],
+["An element has atomic number 17. In which group and period is it found?",["Group 1, period 3","Group 17, period 3","Group 15, period 2","Group 18, period 3"],1,"Its configuration is 2, 8, 7, so it has 3 shells and 7 outer electrons: a halogen in period 3."],
+["Which of these compounds contains both ionic and covalent bonds?",["NaCl","CH₄","H₂O","NaOH"],3,"NaOH has an ionic bond between Na⁺ and OH⁻, and a covalent bond between O and H."],
+["A gas occupies 600 cm³ at 27°C and 1 atm. What is its volume at 127°C and 2 atm?",["400 cm³","800 cm³","300 cm³","1,200 cm³"],0,"V₂ = (1 × 600 × 400) ÷ (300 × 2) = 400 cm³."],
+["What is the pH of a 0.001 M solution of hydrochloric acid?",["1","2","3","11"],2,"HCl is a strong acid, so [H⁺] = 10⁻³ and pH = 3."],
+["For N₂ + 3H₂ ⇌ 2NH₃ (exothermic), which conditions favour a higher equilibrium yield of ammonia?",["Low pressure and high temperature","High pressure and low temperature","Low pressure and low temperature","High pressure and high temperature"],1,"Fewer gas moles on the right favour high pressure, and an exothermic forward reaction favours low temperature."],
+["What mass of copper is deposited when a current of 2 A passes through copper(II) sulphate solution for 965 s? (Cu = 64, 1 F = 96,500 C)",["0.32 g","1.28 g","6.4 g","0.64 g"],3,"Q = 1,930 C = 0.02 mol of electrons, and Cu²⁺ needs 2 electrons, so 0.01 mol × 64 = 0.64 g."],
+["What is the general formula of the alkynes?",["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"],2,"Alkynes have one triple bond, giving CₙH₂ₙ₋₂ (for example ethyne, C₂H₂)."],
+["The reaction between ethene and bromine water is best described as",["substitution","elimination","polymerisation","addition"],3,"The double bond opens and bromine adds across it, which is an addition reaction."],
+["What is the IUPAC name of CH₃CH(CH₃)CH₂CH₃?",["2-methylbutane","3-methylbutane","pentane","2-ethylpropane"],0,"The longest chain has 4 carbons, with a methyl group on carbon 2."],
+["Ethanoic acid reacts with ethanol in the presence of concentrated sulphuric acid to form",["ethyl methanoate","methyl ethanoate","ethyl ethanoate","ethanal"],2,"This esterification reaction gives ethyl ethanoate and water."],
+["Polythene is produced by",["condensation polymerisation of ethene","hydrolysis of ethane","cracking of ethane","addition polymerisation of ethene"],3,"Many ethene molecules join through their double bonds to form a long chain."],
+["In a zinc–copper (Daniell) cell, the anode is",["zinc, where reduction occurs","zinc, where oxidation occurs","copper, where reduction occurs","copper, where oxidation occurs"],1,"Zinc is the more reactive metal, so it loses electrons (oxidation) and is the anode."],
+["An aqueous solution of a salt formed from a strong base and a weak acid is",["neutral","acidic","amphoteric","basic"],3,"The anion of the weak acid hydrolyses water to produce OH⁻, so the solution is basic."],
+["25 cm³ of sodium hydroxide solution neutralises 20 cm³ of 0.1 M HCl. What is the concentration of the NaOH?",["0.125 M","0.10 M","0.08 M","0.20 M"],2,"0.1 × 20 = 2 mmol of acid, and 2 ÷ 25 = 0.08 M."],
+["A catalyst increases the rate of a reaction because it",["lowers the activation energy","raises the equilibrium yield","is used up in the reaction","raises the temperature"],0,"It offers an alternative pathway with a lower activation energy and is not consumed."],
+["Across period 3, from sodium to chlorine, the atomic radius",["decreases","increases","stays constant","first increases then decreases"],0,"The nuclear charge increases while electrons enter the same shell, so atoms get smaller."],
+["An atom has atomic number 11 and mass number 23. How many neutrons does it have?",["12","11","23","34"],0,"Neutrons = mass number − atomic number = 23 − 11 = 12."],
+["Permanent hardness of water is caused by dissolved",["calcium hydrogencarbonate","sodium chloride","calcium and magnesium sulphates","iron(III) oxide"],2,"Sulphates and chlorides of calcium and magnesium are not removed by boiling."],
+["A solution gives a white precipitate with NaOH that dissolves in excess NaOH, and also dissolves in excess aqueous ammonia. The cation is",["Al³⁺","Mg²⁺","Zn²⁺","Ca²⁺"],2,"Zinc hydroxide is amphoteric and also forms a soluble complex with ammonia. Al³⁺ does not dissolve in excess ammonia."],
+["Aluminium is extracted from its ore by",["reduction with carbon","heating with hydrogen","displacement with zinc","electrolysis of molten alumina dissolved in cryolite"],3,"Aluminium is too reactive to be reduced by carbon, so electrolysis is used, with cryolite lowering the melting point."],
+["Which gas turns acidified potassium dichromate(VI) solution from orange to green?",["SO₂","CO₂","NH₃","Cl₂"],0,"Sulphur dioxide is a reducing agent, and it reduces orange Cr₂O₇²⁻ to green Cr³⁺."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>

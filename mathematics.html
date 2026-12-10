@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB Mathematics Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB Mathematics quiz</h1>
+  <p class="sub">25 harder questions on algebra, geometry, trigonometry, statistics and calculus</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["Evaluate 2³ × 4² ÷ 8².",["1","4","2","8"],2,"2³ × 4² = 8 × 16 = 128, and 8² = 64, so 128 ÷ 64 = 2."],
+["One root of x² − 7x + k = 0 is 3. Find k.",["10","12","14","21"],1,"Substitute x = 3: 9 − 21 + k = 0, so k = 12."],
+["Evaluate log₁₀ 40 + log₁₀ 25.",["2","4","3","65"],2,"log 40 + log 25 = log (40 × 25) = log 1000 = 3."],
+["Simplify 27^(2/3) ÷ 16^(−1/2).",["18","36","9","72"],1,"27^(2/3) = 9 and 16^(−1/2) = 1/4, so 9 ÷ 1/4 = 36."],
+["If 2x + y = 7 and x − y = 2, find x² + y².",["8","5","13","10"],3,"Adding the equations gives 3x = 9, so x = 3 and y = 1. Then x² + y² = 9 + 1 = 10."],
+["y varies inversely as the square of x. If y = 4 when x = 3, find y when x = 6.",["2","1","8","16"],1,"y = k/x², so k = 4 × 9 = 36. When x = 6, y = 36/36 = 1."],
+["A trader buys an item for ₦4,000 and sells it at a loss of 15%. What is the selling price?",["₦3,600","₦4,600","₦3,850","₦3,400"],3,"Selling price = 85% of ₦4,000 = ₦3,400."],
+["In a class of 40 students, 25 study Mathematics, 20 study Physics and 8 study neither. How many study both?",["5","13","12","17"],1,"32 study at least one subject. n(M ∩ P) = 25 + 20 − 32 = 13."],
+["A bag has 4 red, 3 blue and 5 green balls. Two are drawn without replacement. What is the probability that both are red?",["1/9","1/12","1/11","1/6"],2,"P = 4/12 × 3/11 = 12/132 = 1/11."],
+["Find the sum of the first 10 terms of an AP whose first term is 3 and common difference is 4.",["200","220","210","230"],2,"S₁₀ = 10/2 × [2(3) + 9(4)] = 5 × 42 = 210."],
+["Find the 5th term of the GP 2, 6, 18, …",["54","486","108","162"],3,"Tₙ = arⁿ⁻¹, so T₅ = 2 × 3⁴ = 162."],
+["If sin θ = 3/5 and θ is acute, find tan θ.",["3/4","4/3","4/5","5/4"],0,"The triangle is 3, 4, 5, so the adjacent side is 4 and tan θ = 3/4."],
+["An arc of a circle of radius 14 cm subtends 90° at the centre. Find its length. (Take π = 22/7)",["11 cm","22 cm","44 cm","28 cm"],1,"Arc = 90/360 × 2 × 22/7 × 14 = 1/4 × 88 = 22 cm."],
+["A cone has base radius 7 cm and height 24 cm. Find its curved surface area. (Take π = 22/7)",["550 cm²","154 cm²","528 cm²","462 cm²"],0,"Slant height l = √(7² + 24²) = 25. CSA = πrl = 22/7 × 7 × 25 = 550 cm²."],
+["Find the equation of the line through (1, 2) with gradient 3.",["y = 3x + 1","y = 3x + 5","y = x + 3","y = 3x − 1"],3,"y − 2 = 3(x − 1) gives y = 3x − 1."],
+["If y = 3x⁴ − 2x² + 5, find dy/dx at x = 1.",["6","10","8","16"],2,"dy/dx = 12x³ − 4x. At x = 1 this is 12 − 4 = 8."],
+["Evaluate the integral of (6x² + 4x) dx from x = 0 to x = 1.",["2","6","10","4"],3,"The integral is 2x³ + 2x². At x = 1 this is 4, and at x = 0 it is 0."],
+["Express 1/(3 − √2) with a rational denominator.",["(3 − √2)/7","(3 + √2)/7","(3 + √2)/11","(3 + √2)/5"],1,"Multiply by (3 + √2)/(3 + √2). The denominator becomes 9 − 2 = 7."],
+["The mean of five numbers is 12. When a sixth number is added, the mean becomes 13. Find the sixth number.",["16","20","24","18"],3,"The total of five numbers is 60 and the total of six is 78, so the sixth number is 18."],
+["Find the solution set of 2x − 3 < 5 and x + 4 ≥ 2.",["−2 < x ≤ 4","x < 4","−2 ≤ x < 4","x ≥ −2"],2,"The first gives x < 4 and the second gives x ≥ −2, so −2 ≤ x < 4."],
+["Each interior angle of a regular polygon is 140°. How many sides does it have?",["8","9","10","12"],1,"The exterior angle is 40°, and 360 ÷ 40 = 9 sides."],
+["An arc subtends an angle of 100° at the centre of a circle. What angle does it subtend at the circumference?",["200°","100°","50°","25°"],2,"The angle at the centre is twice the angle at the circumference, so the angle is 50°."],
+["Convert 101101 in base two to base ten.",["45","41","43","47"],0,"32 + 0 + 8 + 4 + 0 + 1 = 45."],
+["A rectangle has a perimeter of 30 cm and an area of 56 cm². Find its longer side.",["7 cm","8 cm","9 cm","10 cm"],1,"l + w = 15 and lw = 56, so the sides are 7 and 8. The longer side is 8 cm."],
+["When x³ − 2x² + kx − 4 is divided by (x − 2), the remainder is 6. Find k.",["3","4","5","6"],2,"By the remainder theorem, f(2) = 8 − 8 + 2k − 4 = 6, so 2k = 10 and k = 5."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>

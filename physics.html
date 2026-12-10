@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB Physics Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB Physics quiz</h1>
+  <p class="sub">25 harder questions on mechanics, heat, waves, optics, electricity and modern physics</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["A car accelerates uniformly from rest to 20 m/s in 8 s. How far does it travel in that time?",["40 m","160 m","20 m","80 m"],3,"Distance = average speed × time = 10 × 8 = 80 m."],
+["A net force of 20 N acts on a 5 kg body at rest. What is its speed after 3 s?",["4 m/s","15 m/s","60 m/s","12 m/s"],3,"a = F/m = 4 m/s², so v = at = 4 × 3 = 12 m/s."],
+["A force of 50 N pulls a box 10 m along the ground at 60° above the horizontal. How much work is done? (cos 60° = 0.5)",["500 J","433 J","50 J","250 J"],3,"W = Fd cos θ = 50 × 10 × 0.5 = 250 J."],
+["A machine lifts a 200 kg load through 5 m in 10 s. Find the power. (g = 10 m/s²)",["100 W","500 W","10,000 W","1,000 W"],3,"Work = mgh = 10,000 J, so P = 10,000 ÷ 10 = 1,000 W."],
+["A machine has a velocity ratio of 4 and a mechanical advantage of 3. What is its efficiency?",["75%","12%","133%","60%"],0,"Efficiency = MA ÷ VR × 100 = 3/4 × 100 = 75%."],
+["A force of 600 N acts on an area of 0.03 m². Find the pressure.",["20,000 Pa","18 Pa","200 Pa","2,000 Pa"],0,"P = F ÷ A = 600 ÷ 0.03 = 20,000 Pa."],
+["How much heat is needed to raise the temperature of 2 kg of water by 10°C? (c = 4,200 J/kg°C)",["8,400 J","42,000 J","84,000 J","840 J"],2,"Q = mcΔθ = 2 × 4,200 × 10 = 84,000 J."],
+["A gas occupies 300 cm³ at 27°C. What volume will it occupy at 127°C at constant pressure?",["400 cm³","600 cm³","1,400 cm³","450 cm³"],0,"Use Kelvin: V₂ = 300 × 400 ÷ 300 = 400 cm³."],
+["A wave has a frequency of 50 Hz and a wavelength of 6 m. What is its speed?",["8.3 m/s","56 m/s","300 m/s","44 m/s"],2,"v = fλ = 50 × 6 = 300 m/s."],
+["A boy shouts towards a cliff and hears the echo 3 s later. If sound travels at 340 m/s, how far is the cliff?",["1,020 m","340 m","255 m","510 m"],3,"Total distance = 340 × 3 = 1,020 m for the trip there and back, so the cliff is 510 m away."],
+["An object is 30 cm from a concave mirror of focal length 10 cm. Where is the image formed?",["7.5 cm","15 cm","20 cm","40 cm"],1,"1/v = 1/f − 1/u = 1/10 − 1/30 = 2/30, so v = 15 cm."],
+["The refractive index of glass is 1.5. If light travels at 3 × 10⁸ m/s in air, what is its speed in glass?",["4.5 × 10⁸ m/s","3 × 10⁸ m/s","1.5 × 10⁸ m/s","2 × 10⁸ m/s"],3,"Speed in glass = 3 × 10⁸ ÷ 1.5 = 2 × 10⁸ m/s."],
+["Two resistors of 6 Ω and 3 Ω are connected in parallel. What is their equivalent resistance?",["9 Ω","4.5 Ω","2 Ω","18 Ω"],2,"1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω."],
+["A 12 V battery with negligible internal resistance is connected to resistors of 4 Ω and 2 Ω in series. What is the current?",["1 A","2 A","3 A","6 A"],1,"I = V ÷ R = 12 ÷ 6 = 2 A."],
+["A 60 W bulb is used for 5 hours. How much energy does it use in kWh?",["0.3 kWh","3 kWh","12 kWh","0.12 kWh"],0,"Energy = 0.06 kW × 5 h = 0.3 kWh."],
+["A transformer has 200 turns in its primary and 50 in its secondary. If the primary voltage is 240 V, what is the secondary voltage?",["60 V","960 V","48 V","120 V"],0,"Vs/Vp = Ns/Np, so Vs = 240 × 50 ÷ 200 = 60 V."],
+["A radioactive substance has a half-life of 4 days. What fraction remains after 12 days?",["1/3","1/4","1/6","1/8"],3,"12 days is 3 half-lives, so the fraction is (1/2)³ = 1/8."],
+["A nucleus of uranium-238 (atomic number 92) emits an alpha particle. What are the mass number and atomic number of the new nucleus?",["234 and 90","238 and 90","234 and 92","236 and 91"],0,"An alpha particle carries away 4 mass units and 2 protons, giving 234 and 90."],
+["A 0.5 kg stone is whirled in a circle of radius 2 m at 4 m/s. What is the centripetal force?",["1 N","4 N","16 N","8 N"],1,"F = mv²/r = 0.5 × 16 ÷ 2 = 4 N."],
+["If the distance between two masses is doubled, the gravitational force between them becomes",["F/2","2F","F/4","4F"],2,"Gravitational force is inversely proportional to the square of the distance, so it falls to a quarter."],
+["A 2 kg object moving at 6 m/s collides with and sticks to a stationary 4 kg object. What is their common velocity?",["1 m/s","2 m/s","3 m/s","6 m/s"],1,"Momentum is conserved: 2 × 6 = 6 × v, so v = 2 m/s."],
+["Two forces of 3 N and 4 N act on a body at right angles to each other. What is the resultant force?",["7 N","1 N","5 N","12 N"],2,"R = √(3² + 4²) = 5 N."],
+["A ball is thrown vertically upward at 20 m/s. What maximum height does it reach? (g = 10 m/s²)",["10 m","20 m","40 m","200 m"],1,"h = u² ÷ 2g = 400 ÷ 20 = 20 m."],
+["A solid weighs 8 N in air and 6 N when fully immersed in water. What is the upthrust?",["14 N","6 N","8 N","2 N"],3,"Upthrust = weight in air − apparent weight in water = 2 N."],
+["Which of these electromagnetic waves has the highest frequency?",["Infrared","Ultraviolet","Radio waves","Gamma rays"],3,"Gamma rays are at the high-frequency, short-wavelength end of the spectrum."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>

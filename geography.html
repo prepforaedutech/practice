@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JAMB Geography Quiz</title>
+<style>
+:root{--bg:#eef4f0;--card:#fff;--ink:#11251c;--muted:#50655a;--accent:#1e6b4a;--line:#cfdcd4;--okbg:#ddf3e4;--ok:#1e7a46;--badbg:#fbe3de;--bad:#b3341f;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}}
+:root[data-theme="dark"]{--bg:#0e1a15;--card:#16251e;--ink:#e6f1ea;--muted:#9db3a6;--accent:#5cc08c;--line:#2b4137;--okbg:#17382a;--ok:#6fd49b;--badbg:#402019;--bad:#ff9a85;--onacc:#0e1a15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{font-size:1.2rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin:0 0 9px;cursor:pointer}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 .8rem system-ui,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px;font-family:system-ui,sans-serif}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--onacc);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.score{font-size:3rem;margin:4px 0;text-align:center}
+.msg{text-align:center;color:var(--muted);margin:0 0 6px}
+.hide{display:none}.warn{color:var(--bad);font-weight:700}
+ul.rv{padding-left:18px;margin:12px 0 0;font-size:.92rem}
+ul.rv li{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JAMB Geography quiz</h1>
+  <p class="sub">25 harder questions on map work, physical geography, climate, population and Nigerian economic geography</p>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="meta"><span id="cnt">Question 1 of 25</span><span id="tm">15:00</span><span id="sc">Score: 0</span></div>
+  <div class="card" id="intro"><p class="q">25 questions in 15 minutes. The timer starts when you tap Start.</p><button class="btn" id="go">Start quiz</button></div>
+  <div class="card hide" id="quiz">
+    <p class="q" id="qt"></p>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </div>
+  <div class="card hide" id="end">
+    <p class="msg">Your score</p>
+    <p class="score" id="final"></p>
+    <p class="msg" id="verdict"></p>
+    <ul class="rv" id="review"></ul>
+    <button class="btn" id="retry">Try again</button>
+  </div>
+</div>
+<script>
+var Q=[
+["When it is 12 noon at longitude 0°, what is the local time at longitude 45°E?",["9:00 a.m.","12:45 p.m.","6:00 p.m.","3:00 p.m."],3,"The Earth turns 15° per hour, so 45° east is 3 hours ahead of 0°. The time is 3:00 p.m."],
+["On a map with a scale of 1 : 50,000, a distance of 4 cm on the map represents what distance on the ground?",["200 m","20 km","2 km","500 m"],2,"4 × 50,000 = 200,000 cm, which is 2,000 m or 2 km."],
+["Closely spaced contour lines on a map indicate",["a steep slope","a gentle slope","flat land","a river valley"],0,"Contours close together mean the height changes quickly over a short distance."],
+["Marble is formed when which rock is changed by heat and pressure?",["Sandstone","Granite","Shale","Limestone"],3,"Limestone is a sedimentary rock that is metamorphosed into marble."],
+["Which of these is an extrusive igneous rock formed from lava that cooled quickly at the surface?",["Basalt","Granite","Limestone","Slate"],0,"Basalt forms from lava and has very small crystals. Granite is intrusive, and the others are not igneous."],
+["Exfoliation, in which outer layers of rock peel off, is most common in",["polar regions","equatorial forests","hot desert regions","coastal wetlands"],2,"Large temperature changes between hot days and cold nights cause the outer layers to expand and contract, and they peel away."],
+["Fold mountains are formed mainly by",["tension","volcanic eruption","compression","erosion"],2,"Compressional forces push the crustal layers together, and they buckle into folds."],
+["A rift valley is formed when the block of land between two parallel faults",["rises","subsides","folds","melts"],1,"The central block sinks down between the faults, forming a steep-sided valley."],
+["An oxbow lake is formed when",["a glacier melts","a volcano erupts","a waterfall collapses","a meander is cut off from the main river"],3,"The river erodes and floods across the neck of a meander, leaving the old loop as a lake."],
+["The Niger Delta is an example of which type of delta?",["Estuary","Bird’s-foot delta","Arcuate delta","Cuspate delta"],2,"It has a fan or curved shape, with many distributaries spreading outwards."],
+["The Harmattan is",["a dry, dusty north-east wind","a warm, moist south-west wind","a cold ocean current","a tropical cyclone"],0,"It blows from the Sahara in the dry season and brings dust and low humidity to West Africa."],
+["The rainy season in Nigeria is caused mainly by the movement inland of the",["tropical continental air mass","polar air mass","tropical maritime air mass","equatorial easterlies"],2,"The moist south-westerly air mass from the Atlantic brings rain as it moves north."],
+["The Guinea savanna vegetation is characterised by",["dense multi-layered forest","tall grasses with scattered trees","short grass and thorny shrubs","mangrove swamp"],1,"It lies between the forest and the Sudan savanna, with tall grass and widely spaced trees."],
+["Mangrove forests in Nigeria are found mainly in",["the Sahel","the Jos Plateau","Lake Chad","coastal brackish swamps"],3,"Mangroves tolerate salty water and are found along the coast, especially in the Niger Delta."],
+["A country has a population of 120 million and an area of 600,000 km². What is its population density?",["200 persons per km²","20 persons per km²","72 persons per km²","720 persons per km²"],0,"Density = population ÷ area = 120,000,000 ÷ 600,000 = 200 persons per km²."],
+["A population pyramid with a very wide base and a narrow top indicates",["an ageing population","a high birth rate and a young population","a low birth rate","zero population growth"],1,"The wide base shows many children, and the narrow top shows that few people survive to old age."],
+["Shifting cultivation is practised mainly where",["land is scarce","mechanisation is high","land is abundant and population is low","irrigation is common"],2,"Farmers move on to new plots when soil fertility drops, which needs plenty of available land."],
+["Cocoa in Nigeria is grown mainly in the",["north-east","north-west","Jos Plateau","south-west"],3,"The forest zone of the south-west has the rainfall and soils that cocoa needs."],
+["Tin and columbite in Nigeria are mined mainly on the",["Jos Plateau","Niger Delta","Udi Hills","Lake Chad basin"],0,"The Jos Plateau is the main tin-mining area."],
+["The Kainji Dam is built on the",["River Benue","River Niger","River Kaduna","Cross River"],1,"The dam, in Niger State, is on the River Niger and generates hydroelectric power."],
+["Which of these countries shares Lake Chad with Nigeria?",["Benin","Ghana","Cameroon","Togo"],2,"Lake Chad is shared by Nigeria, Niger, Chad and Cameroon."],
+["Sedimentary rocks are usually characterised by",["crystals and no layers","a glassy texture","foliation","layers (strata) and fossils"],3,"They form from deposited sediments that settle in layers and may preserve remains of plants and animals."],
+["A bearing of 225° points in which direction?",["South-east","South-west","North-west","North-east"],1,"180° is south and 270° is west, so 225° lies halfway between them, at south-west."],
+["Desertification in northern Nigeria is mainly caused by",["heavy rainfall","flooding","overgrazing and deforestation","earthquakes"],2,"Removing vegetation exposes the soil to wind and erosion, so the desert spreads."],
+["Laterite soil is",["black and rich in humus","grey and waterlogged","white and chalky","red and leached, rich in iron and aluminium oxides"],3,"Heavy tropical rain washes out minerals, and the remaining iron and aluminium oxides give the soil its red colour."]
+];
+var L=["A","B","C","D"],order,i,score,wrong,locked,T,left,ans;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){var m=Math.floor(left/60),s=left%60;$("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className=left<=60?"warn":""}
+function tick(){left--;render();if(left<=0){finish(true)}}
+function start(){clearInterval(T);left=900;ans=0;render();T=setInterval(tick,1000);order=shuffle(Q);i=0;score=0;wrong=[];$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+function show(){
+  locked=false;var q=order[i];
+  $("qt").textContent=q[0];
+  $("cnt").textContent="Question "+(i+1)+" of "+order.length;
+  $("sc").textContent="Score: "+score;
+  $("pb").style.width=(i/order.length*100)+"%";
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var s=document.createElement("b");s.textContent=L[n];
+    var sp=document.createElement("span");sp.textContent=t;
+    b.appendChild(s);b.appendChild(sp);
+    b.onclick=function(){pick(n)};h.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===order.length-1)?"See my score":"Next question";
+}
+function pick(n){
+  if(locked)return;locked=true;ans++;
+  var q=order[i],btns=$("opts").children,right=n===q[2];
+  for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(k===q[2])btns[k].classList.add("ok")}
+  if(right){score++}else{btns[n].classList.add("bad");wrong.push(q)}
+  var f=$("fb");f.className="fb "+(right?"ok":"bad");
+  f.innerHTML="";var st=document.createElement("strong");st.textContent=right?"Correct":"Not quite. The answer is "+L[q[2]]+".";
+  f.appendChild(st);f.appendChild(document.createTextNode(q[3]));
+  $("sc").textContent="Score: "+score;
+  $("next").classList.remove("hide");$("next").focus();
+}
+function finish(timeUp){clearInterval(T);locked=true;
+  $("pb").style.width="100%";
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  var n=order.length,p=Math.round(score/n*100);
+  $("final").textContent=score+" / "+n;
+  $("verdict").textContent=p+"%. "+(p>=70?"Strong result. Keep practising to stay sharp.":p>=50?"Good start. Review the questions below and try again.":"Keep going. Read the explanations below and try again.");
+  if(timeUp)$("verdict").textContent="Time is up. "+$("verdict").textContent;if(n-ans>0)$("verdict").textContent+=" "+(n-ans)+" unanswered.";
+  var r=$("review");r.innerHTML="";
+  wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" Answer: "+q[1][q[2]]+". "+q[3];r.appendChild(li)});
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i===order.length-1){finish()}else{i++;show()}};
+$("retry").onclick=start;
+document.addEventListener("keydown",function(e){
+  var k=L.indexOf(e.key.toUpperCase());
+  if(k>-1&&!locked&&!$("quiz").classList.contains("hide")){pick(k)}
+});
+$("go").onclick=function(){$("intro").classList.add("hide");start()};
+</script>
+</body>
+</html>
